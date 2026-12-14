@@ -42,7 +42,7 @@
             <div>
               <label class="form-label" for="prog-chap-filter" style="font-size:0.78rem;">Lọc theo chương</label>
               <select id="prog-chap-filter" class="form-control" style="width:auto;min-width:220px;">
-                <option value="all">Tất cả 8 chương (Tổng hợp)</option>
+                <option value="all">Tất cả 6 chương (Tổng hợp)</option>
               </select>
             </div>
           </div>
@@ -87,11 +87,11 @@
         <div id="at-risk-wrap"></div>
       </div>
 
-      <!-- Bản đồ nhiệt Sinh viên x 8 Chương -->
+      <!-- Bản đồ nhiệt Sinh viên x 6 Chương -->
       <div class="card mb-4">
         <div class="flex justify-between items-center wrap gap-2 mb-3">
           <div>
-            <h2 class="card-title">🗺️ Bản đồ nhiệt tiến độ (Sinh viên × 8 Chương)</h2>
+            <h2 class="card-title">🗺️ Bản đồ nhiệt tiến độ (Sinh viên × 6 Chương)</h2>
             <p class="card-subtitle">Hiển thị tỷ lệ % trang PDF đã xem, thời gian đọc (phút) và trạng thái hoàn thành (✓).</p>
           </div>
           <div class="flex wrap gap-1" style="font-size:0.75rem;">
@@ -160,7 +160,7 @@
         role: user.role,
         activeId: 'progress',
         title: 'Theo dõi tiến độ & Cảnh báo Sinh viên',
-        subtitle: 'Xếp hạng đọc, bản đồ nhiệt 8 chương, phát hiện sinh viên cần hỗ trợ & xuất CSV'
+        subtitle: 'Xếp hạng đọc, bản đồ nhiệt 6 chương, phát hiện sinh viên cần hỗ trợ & xuất CSV'
       });
 
       const db = await ensureDB();
@@ -407,7 +407,7 @@
         document.getElementById('prog-kpis').innerHTML = `
           <div class="kpi-card"><span class="kpi-label">Sinh viên đang theo dõi</span><span class="kpi-value">${n}</span><span class="kpi-meta">${cls === 'all' ? 'Cả 2 lớp 23CT1 & 23CT2' : 'Lớp ' + escapeHtml(cls)}</span></div>
           <div class="kpi-card"><span class="kpi-label">Thời gian đọc TB</span><span class="kpi-value">${avgMin} phút</span><span class="kpi-meta">Chỉ đếm khi tab hiển thị &amp; tương tác</span></div>
-          <div class="kpi-card"><span class="kpi-label">% Trang đã xem TB</span><span class="kpi-value" style="color:var(--primary);">${avgPct}%</span><span class="kpi-meta">${chap === 'all' ? 'Trung bình 8 chương' : 'Chương ' + escapeHtml(chap)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">% Trang đã xem TB</span><span class="kpi-value" style="color:var(--primary);">${avgPct}%</span><span class="kpi-meta">${chap === 'all' ? 'Trung bình 6 chương' : 'Chương ' + escapeHtml(chap)}</span></div>
           <div class="kpi-card"><span class="kpi-label">Sinh viên cần hỗ trợ</span><span class="kpi-value" style="color:var(--danger);">${currentAtRisk.length}</span><span class="kpi-meta">≥7 ngày nghỉ / &lt;30% / Quiz &lt;5</span></div>
         `;
 
@@ -467,7 +467,7 @@
           });
         });
 
-        // Heatmap (Sinh viên x 8 Chương)
+        // Heatmap (Sinh viên x 6 Chương)
         const chapters = db.chapters || [];
         document.getElementById('heatmap-wrap').innerHTML = currentRows.length
           ? `

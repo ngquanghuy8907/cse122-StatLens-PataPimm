@@ -4,15 +4,17 @@
  * Kiến trúc tách biệt giúp dễ dàng thay thế bằng REST API trong tương lai.
  */
 
-const DB_KEY = 'statlens_db_v3';
+const DB_KEY = 'statlens_db_v4';
 const AUTH_KEY = 'statlens_auth_v2';
-const PROGRESS_KEY = 'statlens_progress_v2';
+const PROGRESS_KEY = 'statlens_progress_v3';
 
-// Xóa cache phiên bản cũ để tự động nạp dữ liệu 8 chương & 12 sinh viên mới từ db.json
+// Xóa cache phiên bản cũ để tự động nạp dữ liệu giáo trình 6 chương mới từ db.json
 localStorage.removeItem('statlens_db_v1');
 localStorage.removeItem('statlens_db_v2');
+localStorage.removeItem('statlens_db_v3');
 localStorage.removeItem('statlens_auth_v1');
 localStorage.removeItem('statlens_progress_v1');
+localStorage.removeItem('statlens_progress_v2');
 
 let memorySeedCache = null;
 
@@ -72,7 +74,8 @@ function isoDaysAgo(daysAgo) {
 
 function createEmptyChapterMap(chapters = []) {
   const map = {};
-  for (let i = 1; i <= 8; i++) {
+  const count = chapters.length || 6;
+  for (let i = 1; i <= count; i++) {
     const ch = chapters.find((c) => c.id === i);
     const pdfMat = ch?.materials?.find((m) => m.type === 'pdf' && m.pages > 0);
     map[String(i)] = {
@@ -90,8 +93,9 @@ function createEmptyChapterMap(chapters = []) {
 
 function hydrateSeedProgress(rawSeed, chapters = []) {
   const baseMap = createEmptyChapterMap(chapters);
+  const count = chapters.length || 6;
   const cp = {};
-  for (let i = 1; i <= 8; i++) {
+  for (let i = 1; i <= count; i++) {
     const k = String(i);
     const src = rawSeed?.chapterProgress?.[k] || {};
     cp[k] = {
@@ -105,8 +109,8 @@ function hydrateSeedProgress(rawSeed, chapters = []) {
     };
   }
   return {
-    unlockedChapter: rawSeed?.unlockedChapter || 1,
-    completedChapters: Array.isArray(rawSeed?.completedChapters) ? [...rawSeed.completedChapters] : [],
+    unlockedChapter: Math.min(count, rawSeed?.unlockedChapter || 1),
+    completedChapters: Array.isArray(rawSeed?.completedChapters) ? rawSeed.completedChapters.filter((id) => id >= 1 && id <= count) : [],
     completedExercises: Array.isArray(rawSeed?.completedExercises) ? [...rawSeed.completedExercises] : [],
     recentLessons: Array.isArray(rawSeed?.recentLessons) ? [...rawSeed.recentLessons] : [],
     lastStudiedAt: rawSeed?.lastStudiedAt || isoDaysAgo(rawSeed?.daysAgo),
@@ -383,7 +387,8 @@ export function recordExerciseResult({ chapterId, topic, exerciseId, isCorrect, 
     if (!p.completedChapters.includes(chapterId)) {
       p.completedChapters.push(chapterId);
     }
-    if (chapterId >= p.unlockedChapter && chapterId < 8) {
+    const totalChapters = getDBSync()?.chapters?.length || 6;
+    if (chapterId >= p.unlockedChapter && chapterId < totalChapters) {
       p.unlockedChapter = chapterId + 1;
     }
   }
@@ -396,7 +401,7 @@ export function recordExerciseResult({ chapterId, topic, exerciseId, isCorrect, 
 function assertSafeMaterialUrl(url) {
   const trimmed = (url || '').trim();
   if (/^data:/i.test(trimmed)) {
-    throw new Error('Không lưu file nhị phân (base64/data URL) vào LocalStorage. Hãy dùng đường dẫn file (vd: assets/materials/chuong-1.pdf) hoặc liên kết URL.');
+    throw new Error('Không lưu file nhị phân (base64/data URL) vào LocalStorage. Hãy dùng đường dẫn file (vd: assets/materials/giao-trinh-ly-thuyet-xac-suat-va-thong-ke-ung-dung.pdf) hoặc liên kết URL.');
   }
   if (/^javascript:/i.test(trimmed)) {
     throw new Error('Đường dẫn không hợp lệ.');

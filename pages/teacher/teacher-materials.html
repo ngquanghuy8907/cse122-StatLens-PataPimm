@@ -11,7 +11,7 @@
   <div id="app-shell">
     <div id="page-content" style="display:none;">
       <div class="notebook-callout mb-4" style="font-size:0.86rem;">
-        <strong>Nguyên tắc lưu trữ tài liệu:</strong> Hệ thống chỉ lưu <strong>đường dẫn file</strong> (ví dụ <code>assets/materials/chuong-1.pdf</code>), link video hoặc ghi chú vào <code>LocalStorage</code> — không lưu file PDF nhị phân trực tiếp để tránh vượt giới hạn bộ nhớ trình duyệt. Sinh viên chỉ nhìn thấy tài liệu ở trạng thái <strong>Đã xuất bản</strong>.
+        <strong>Nguyên tắc lưu trữ tài liệu:</strong> Hệ thống chỉ lưu <strong>đường dẫn file</strong> (ví dụ <code>assets/materials/giao-trinh-ly-thuyet-xac-suat-va-thong-ke-ung-dung.pdf</code>), link video hoặc ghi chú vào <code>LocalStorage</code> — không lưu file PDF nhị phân trực tiếp để tránh vượt giới hạn bộ nhớ trình duyệt. Sinh viên chỉ nhìn thấy tài liệu ở trạng thái <strong>Đã xuất bản</strong>.
       </div>
 
       <div class="grid grid-3 mb-4">
@@ -55,7 +55,7 @@
 
             <div class="form-group">
               <label class="form-label" id="mat-url-label" for="mat-url">Đường dẫn PDF hoặc URL</label>
-              <textarea id="mat-url" class="form-control" rows="2" placeholder="VD: assets/materials/chuong-1.pdf hoặc https://..." required></textarea>
+              <textarea id="mat-url" class="form-control" rows="2" placeholder="VD: assets/materials/giao-trinh-ly-thuyet-xac-suat-va-thong-ke-ung-dung.pdf hoặc https://..." required></textarea>
               <span class="form-hint" id="mat-url-hint">Đặt file PDF trong thư mục <code>assets/materials/</code> rồi nhập đường dẫn tương đối.</span>
             </div>
 
@@ -93,7 +93,7 @@
             </div>
             <div class="flex wrap gap-2">
               <select id="filter-chap" class="form-control" style="width:auto;min-width:170px;">
-                <option value="all">Tất cả 8 chương</option>
+                <option value="all">Tất cả 6 chương</option>
               </select>
               <select id="filter-status" class="form-control" style="width:auto;">
                 <option value="all">Mọi trạng thái</option>
@@ -154,7 +154,7 @@
         const t = typeSel.value;
         if (t === 'pdf') {
           urlLabel.textContent = 'Đường dẫn PDF hoặc URL';
-          urlInput.placeholder = 'VD: assets/materials/chuong-1.pdf hoặc https://...';
+          urlInput.placeholder = 'VD: assets/materials/giao-trinh-ly-thuyet-xac-suat-va-thong-ke-ung-dung.pdf hoặc https://...';
           urlHint.textContent = 'Chỉ lưu đường dẫn file hoặc URL (không dán chuỗi base64).';
           pagesGroup.style.display = 'flex';
         } else if (t === 'video') {

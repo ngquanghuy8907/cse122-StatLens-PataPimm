@@ -27,27 +27,26 @@
           </div>
         </div>
 
-        <!-- Lesson Editor -->
+        <!-- Class Score Statistics Chart -->
         <div class="card">
-          <div class="flex justify-between items-center wrap gap-2 mb-2">
-            <h2 class="card-title">Soạn &amp; Xuất bản bài giảng (Giáo trình)</h2>
-            <a href="./pages/teacher/teacher-materials.html" class="btn btn-soft btn-sm">📚 Đăng PDF / Video</a>
+          <div class="flex justify-between items-center wrap gap-2 mb-3">
+            <div>
+              <h2 class="card-title">Biểu đồ thống kê điểm từng lớp</h2>
+              <p class="card-subtitle" style="margin:0;">So sánh điểm chuyên cần, bài tập, quiz và xếp loại giữa các lớp</p>
+            </div>
+            <div class="flex items-center gap-2 wrap">
+              <select id="score-chart-mode" class="form-control" style="width:auto;padding:0.3rem 0.6rem;font-size:0.82rem;">
+                <option value="avg">Điểm TB thành phần</option>
+                <option value="dist">Phân bố xếp loại</option>
+              </select>
+              <a href="./pages/teacher/teacher-class-analysis.html" class="btn btn-soft btn-sm">📈 Chi tiết</a>
+            </div>
           </div>
-          <form id="lesson-editor-form">
-            <div class="form-group">
-              <label class="form-label" for="le-chap">Chọn chương cần cập nhật</label>
-              <select id="le-chap" class="form-control"></select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="le-theory">Nội dung lý thuyết</label>
-              <textarea id="le-theory" class="form-control" rows="4" required></textarea>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="le-example">Ví dụ thực tế minh họa</label>
-              <textarea id="le-example" class="form-control" rows="3" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-sm">Lưu &amp; Xuất bản lên Giáo trình</button>
-          </form>
+          <div id="class-score-legend" class="flex wrap gap-3 mb-2" style="font-size:0.8rem;"></div>
+          <div style="position:relative;width:100%;height:260px;">
+            <canvas id="class-score-chart" style="width:100%;height:100%;display:block;"></canvas>
+          </div>
+          <div id="class-score-summary" class="grid grid-2 mt-3" style="gap:0.65rem;"></div>
         </div>
       </div>
 
@@ -67,8 +66,8 @@
   </div>
 
   <script type="module">
-    import { requireRole, ensureDB, updateChapterContent } from './js/api.js';
-    import { renderAppShell, showToast, escapeHtml } from './js/main.js';
+    import { requireRole, ensureDB } from './js/api.js';
+    import { renderAppShell, escapeHtml } from './js/main.js';
 
     const user = requireRole(['lecturer', 'admin']);
     if (user) {
@@ -102,35 +101,184 @@
         </tr>
       `).join('');
 
-      const chapSel = document.getElementById('le-chap');
-      (db.chapters || []).forEach((c) => {
-        const opt = document.createElement('option');
-        opt.value = c.id;
-        opt.textContent = `${c.code}: ${c.title}`;
-        chapSel.appendChild(opt);
+      const classNames = Array.from(new Set([
+        ...(db.classes || []).map((c) => c.id),
+        ...students.map((s) => s.className).filter(Boolean)
+      ]));
+
+      const classStats = classNames.map((clsName) => {
+        const list = students.filter((s) => s.className === clsName);
+        const n = list.length || 1;
+        const avgCC = list.reduce((a, s) => a + Number(s.attendanceScore ?? 0), 0) / n;
+        const avgBT = list.reduce((a, s) => a + Number(s.assignmentScore ?? 0), 0) / n;
+        const avgQuiz = list.reduce((a, s) => a + Number(s.quizScore ?? 0), 0) / n;
+        const overalls = list.map((s) => (
+          Number(s.attendanceScore ?? 0) * 0.2 +
+          Number(s.assignmentScore ?? 0) * 0.4 +
+          Number(s.quizScore ?? 0) * 0.4
+        ));
+        const avgOverall = overalls.reduce((a, v) => a + v, 0) / n;
+        const passCount = overalls.filter((v) => v >= 5.0).length;
+        const buckets = {
+          gioi: overalls.filter((v) => v >= 8.0).length,
+          kha: overalls.filter((v) => v >= 6.5 && v < 8.0).length,
+          tb: overalls.filter((v) => v >= 5.0 && v < 6.5).length,
+          yeu: overalls.filter((v) => v < 5.0).length
+        };
+        return {
+          className: clsName,
+          count: list.length,
+          avgCC,
+          avgBT,
+          avgQuiz,
+          avgOverall,
+          maxOverall: list.length ? Math.max(...overalls) : 0,
+          minOverall: list.length ? Math.min(...overalls) : 0,
+          passRate: list.length ? Math.round((passCount / list.length) * 100) : 0,
+          buckets
+        };
       });
 
-      function loadChapterIntoEditor() {
-        const ch = db.chapters.find((c) => c.id === parseInt(chapSel.value, 10));
-        if (ch) {
-          document.getElementById('le-theory').value = ch.theory;
-          document.getElementById('le-example').value = ch.example;
-        }
+      document.getElementById('class-score-summary').innerHTML = classStats.map((st) => `
+        <div style="padding:0.65rem 0.8rem;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);">
+          <div class="flex justify-between items-center mb-1">
+            <strong style="font-size:0.9rem;">Lớp ${escapeHtml(st.className)}</strong>
+            <span class="badge badge-primary font-mono">${st.count} SV</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--muted);display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+            <span>TB chung: <strong style="color:var(--ink);">${st.avgOverall.toFixed(2)}</strong></span>
+            <span>Đạt (≥ 5.0): <strong style="color:var(--success);">${st.passRate}%</strong></span>
+            <span>Min–Max: <strong class="font-mono">${st.minOverall.toFixed(1)}–${st.maxOverall.toFixed(1)}</strong></span>
+          </div>
+        </div>
+      `).join('');
+
+      const modeSel = document.getElementById('score-chart-mode');
+      const canvas = document.getElementById('class-score-chart');
+      const legendEl = document.getElementById('class-score-legend');
+
+      function drawRoundedBar(ctx, x, y, w, h, r) {
+        if (h <= 0) return;
+        const rad = Math.min(r, w / 2, h);
+        ctx.beginPath();
+        ctx.moveTo(x, y + h);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h);
+        ctx.closePath();
+        ctx.fill();
       }
-      chapSel.addEventListener('change', loadChapterIntoEditor);
-      loadChapterIntoEditor();
 
-      document.getElementById('lesson-editor-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const cid = parseInt(chapSel.value, 10);
-        const ch = updateChapterContent(cid, {
-          theory: document.getElementById('le-theory').value.trim(),
-          example: document.getElementById('le-example').value.trim()
-        }, `${user.code || user.name}`);
-        if (ch) {
-          showToast(`Đã lưu & xuất bản nội dung ${ch.code}!`, 'success');
+      function renderClassScoreChart() {
+        if (!canvas) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const width = Math.max(300, Math.floor(rect.width));
+        const height = Math.max(220, Math.floor(rect.height));
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const mode = modeSel ? modeSel.value : 'avg';
+        const series = mode === 'avg'
+          ? [
+              { key: 'avgCC', label: 'Điểm CC', color: '#2563EB' },
+              { key: 'avgBT', label: 'Điểm BT', color: '#0EA5E9' },
+              { key: 'avgQuiz', label: 'Điểm Quiz', color: '#8B5CF6' },
+              { key: 'avgOverall', label: 'TB chung', color: '#10B981' }
+            ]
+          : [
+              { key: 'gioi', label: 'Giỏi (≥8.0)', color: '#10B981' },
+              { key: 'kha', label: 'Khá (6.5–7.9)', color: '#2563EB' },
+              { key: 'tb', label: 'TB (5.0–6.4)', color: '#F59E0B' },
+              { key: 'yeu', label: 'Yếu (<5.0)', color: '#EF4444' }
+            ];
+
+        if (legendEl) {
+          legendEl.innerHTML = series.map((s) => `
+            <span class="flex items-center gap-1">
+              <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${s.color};"></span>
+              <span style="color:var(--muted);">${escapeHtml(s.label)}</span>
+            </span>
+          `).join('');
         }
-      });
+
+        if (!classStats.length) {
+          ctx.fillStyle = '#64748B';
+          ctx.font = '13px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Chưa có dữ liệu sinh viên để thống kê.', width / 2, height / 2);
+          return;
+        }
+
+        const pad = { top: 24, right: 16, bottom: 34, left: 36 };
+        const plotW = width - pad.left - pad.right;
+        const plotH = height - pad.top - pad.bottom;
+
+        const maxVal = mode === 'avg'
+          ? 10
+          : Math.max(4, ...classStats.flatMap((c) => [c.buckets.gioi, c.buckets.kha, c.buckets.tb, c.buckets.yeu]));
+        const yTicks = mode === 'avg' ? [0, 2, 4, 6, 8, 10] : Array.from({ length: maxVal + 1 }, (_, i) => i).filter((v) => maxVal <= 6 || v % 2 === 0);
+
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.fillStyle = '#64748B';
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.lineWidth = 1;
+
+        yTicks.forEach((tv) => {
+          const y = pad.top + plotH - (tv / maxVal) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(width - pad.right, y);
+          ctx.stroke();
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(tv), pad.left - 6, y);
+        });
+
+        const groupCount = classStats.length;
+        const groupW = plotW / groupCount;
+        const innerW = Math.min(groupW * 0.72, 220);
+        const barGap = 6;
+        const barW = Math.max(12, Math.floor((innerW - barGap * (series.length - 1)) / series.length));
+
+        classStats.forEach((cls, gIdx) => {
+          const groupCenterX = pad.left + gIdx * groupW + groupW / 2;
+          const totalBarsW = series.length * barW + (series.length - 1) * barGap;
+          const startX = groupCenterX - totalBarsW / 2;
+
+          series.forEach((s, sIdx) => {
+            const val = mode === 'avg' ? cls[s.key] : cls.buckets[s.key];
+            const barH = Math.max(0, (val / maxVal) * plotH);
+            const x = startX + sIdx * (barW + barGap);
+            const y = pad.top + plotH - barH;
+
+            ctx.fillStyle = s.color;
+            drawRoundedBar(ctx, x, y, barW, barH, 5);
+
+            ctx.fillStyle = '#1E293B';
+            ctx.font = '600 11px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(mode === 'avg' ? val.toFixed(1) : `${val}`, x + barW / 2, y - 3);
+          });
+
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '600 12px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(`Lớp ${cls.className}`, groupCenterX, pad.top + plotH + 10);
+        });
+      }
+
+      if (modeSel) modeSel.addEventListener('change', renderClassScoreChart);
+      window.addEventListener('resize', renderClassScoreChart);
+      renderClassScoreChart();
     }
   </script>
 </body>

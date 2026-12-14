@@ -35,7 +35,7 @@ const ROLE_MENUS = {
     { section: 'Học tập' },
     { id: 'dashboard', label: 'Trang chủ & Tiến độ', href: 'student-dashboard.html', icon: '🏠' },
     { id: 'attendance', label: 'Điểm danh (Mã & QR)', href: 'student-dashboard.html#attendance', icon: '📍' },
-    { id: 'curriculum', label: 'Giáo trình 8 chương', href: 'student-dashboard.html#curriculum', icon: '📘' },
+    { id: 'curriculum', label: 'Giáo trình 6 chương', href: 'student-dashboard.html#curriculum', icon: '📘' },
     { id: 'formula', label: 'Công thức tham khảo', href: 'pages/student/student-formula-reference.html', icon: '📐' },
     { section: 'Phòng thực hành' },
     { id: 'lab', label: 'Visual Lab (Phân phối)', href: 'student-distribution-explorer.html', icon: '📊' },

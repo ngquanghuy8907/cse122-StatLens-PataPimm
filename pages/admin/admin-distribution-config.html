@@ -16,7 +16,7 @@
           <div class="flex-col gap-2" id="dist-config-list"></div>
         </div>
         <div class="card">
-          <h2 class="card-title mb-3">Quản lý 8 chương giáo trình</h2>
+          <h2 class="card-title mb-3">Quản lý 6 chương giáo trình</h2>
           <div class="flex-col gap-2" id="chap-config-list"></div>
         </div>
       </div>
@@ -28,7 +28,7 @@
 
     const user = requireRole(['admin']);
     if (user) {
-      renderAppShell({ role: 'admin', activeId: 'config', title: 'Cấu hình phân phối & Giáo trình', subtitle: 'Quản lý danh mục phân phối và 8 chương học' });
+      renderAppShell({ role: 'admin', activeId: 'config', title: 'Cấu hình phân phối & Giáo trình', subtitle: 'Quản lý danh mục phân phối và 6 chương học' });
       const db = await ensureDB();
       const dists = [
         { name: 'Phân phối Chuẩn N(μ, σ²)', key: 'normal', enabled: true },

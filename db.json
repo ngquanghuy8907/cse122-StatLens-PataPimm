@@ -176,45 +176,45 @@
     {
       "id": 1,
       "code": "CH01",
-      "title": "Xác suất cơ bản và các định lý",
-      "shortTitle": "Xác suất & Định lý",
+      "title": "Biến cố ngẫu nhiên và xác suất",
+      "shortTitle": "Biến cố & Xác suất",
       "objectives": [
-        "Xác định phép thử ngẫu nhiên, không gian mẫu S (hoặc Ω) và các biến cố.",
-        "Áp dụng quy tắc đếm (quy tắc nhân, cộng, chỉnh hợp, hoán vị, tổ hợp, phân hoạch) và định nghĩa xác suất cổ điển.",
-        "Tính xác suất bằng quy tắc cộng, quy tắc nhân, xác suất có điều kiện P(B|A) và nhận biết biến cố độc lập."
+        "Xác định phép thử ngẫu nhiên, không gian mẫu Ω và các loại biến cố (chắc chắn, không thể, ngẫu nhiên, xung khắc, đối lập).",
+        "Tính xác suất theo định nghĩa cổ điển, hình học, thống kê và áp dụng giải tích tổ hợp.",
+        "Vận dụng xác suất có điều kiện, công thức nhân, công thức xác suất đầy đủ, công thức Bayes và công thức Bernoulli."
       ],
-      "theory": "Phép thử ngẫu nhiên tạo ra tập hợp tất cả kết quả có thể gọi là không gian mẫu S (hoặc Ω). Biến cố là tập con của S. Theo định nghĩa cổ điển, P(A) = n_A / N ∈ [0, 1]. Hai biến cố A và B xung khắc nếu AB = ∅; độc lập nếu P(B|A) = P(B) hay P(AB) = P(A)P(B). Khi P(A) > 0, xác suất có điều kiện được tính theo P(B|A) = P(AB)/P(A).",
+      "theory": "Phép thử ngẫu nhiên là phép thử không thể dự đoán chắc chắn kết quả trước khi thực hiện. Tập hợp tất cả các kết quả có thể gọi là không gian mẫu Ω; biến cố là tập con của Ω. Theo định nghĩa cổ điển, P(A) = m/n với n kết quả đồng khả năng. Hai biến cố A, B xung khắc khi A ∩ B = ∅; độc lập khi P(AB) = P(A)P(B). Khi P(A) > 0, xác suất có điều kiện là P(B|A) = P(AB)/P(A). Hệ đầy đủ {H₁, ..., Hₙ} cho phép tính P(A) theo công thức xác suất đầy đủ và cập nhật P(Hᵢ|A) theo công thức Bayes.",
       "formulas": [
-        "P(A) = \\frac{n_A}{N}, \\quad P(A + B) = P(A) + P(B) - P(AB)",
-        "P(B|A) = \\frac{P(AB)}{P(A)} \\quad (P(A) > 0)",
-        "P(AB) = P(A)P(B|A) = P(B)P(A|B)"
+        "P(A) = \\frac{m}{n}, \\quad P(A + B) = P(A) + P(B) - P(AB)",
+        "P(A) = \\sum_{i=1}^{n} P(H_i)P(A|H_i), \\quad P(H_k|A) = \\frac{P(H_k)P(A|H_k)}{P(A)}",
+        "P_n(k) = C_n^k p^k (1-p)^{n-k}"
       ],
-      "example": "Trong kỳ thi 2 môn Toán và tiếng Anh, xác suất để Paula thi đỗ Toán là 0,7, đỗ tiếng Anh là 0,6 và đỗ cả 2 môn là 0,4. Xác suất để Paula thi đỗ ít nhất một môn là P(A+B) = 0,7 + 0,6 - 0,4 = 0,9; không đỗ môn nào là 1 - 0,9 = 0,1; đỗ đúng một môn là 0,9 - 0,4 = 0,5.",
+      "example": "Một lô hàng có 2 nhà máy cung cấp: Nhà máy I (60%, tỷ lệ phế phẩm 2%) và Nhà máy II (40%, tỷ lệ phế phẩm 5%). Lấy ngẫu nhiên 1 sản phẩm. Xác suất lấy được phế phẩm là P(A) = 0,6×0,02 + 0,4×0,05 = 0,032. Nếu sản phẩm lấy ra là phế phẩm, xác suất nó do Nhà máy I sản xuất là P(H₁|A) = (0,6×0,02)/0,032 = 0,375.",
       "commonMistakes": [
         "Nhầm lẫn giữa biến cố xung khắc (AB = ∅) và biến cố độc lập (P(AB) = P(A)P(B)).",
-        "Đánh đồng xác suất có điều kiện P(B|A) với P(A|B).",
-        "Nhầm chỉnh hợp A_n^k (có tính thứ tự) với tổ hợp C_n^k (không tính thứ tự)."
+        "Đánh đồng xác suất có điều kiện P(B|A) với P(A|B) khi áp dụng công thức Bayes.",
+        "Áp dụng công thức Bernoulli khi các phép thử không độc lập hoặc xác suất p thay đổi giữa các lần thử."
       ],
-      "graphGuide": "Dùng sơ đồ cây để liệt kê điểm mẫu của phép thử nhiều giai đoạn và biểu đồ Venn để quan sát giao AB, hợp A ∪ B và phần bù Ā.",
-      "summary": "Chương 1 (Bài 1–2, trang 1–7) trình bày không gian mẫu, phép toán biến cố (De Morgan, xung khắc), các công thức đếm, quy tắc cộng/nhân, xác suất có điều kiện và mở đầu công thức xác suất đầy đủ & Bayes.",
+      "graphGuide": "Dùng sơ đồ cây để biểu diễn hệ đầy đủ H₁, ..., Hₙ và các nhánh xác suất có điều kiện P(A|Hᵢ), giúp tránh sót trường hợp khi tính công thức xác suất đầy đủ và Bayes.",
+      "summary": "Chương 1 (tr. 9–36) trình bày phép thử và các loại biến cố, các định nghĩa xác suất, xác suất có điều kiện, công thức nhân, công thức xác suất đầy đủ, công thức Bayes và công thức Bernoulli.",
       "reviewQuestions": [
-        "Phân biệt 4 cách lấy k phần tử từ tập n phần tử (tổ hợp, chỉnh hợp, không hoàn lại, có hoàn lại)?",
-        "Khi nào hai biến cố A và B được gọi là độc lập với nhau?"
+        "Phân biệt điều kiện áp dụng công thức xác suất đầy đủ và công thức Bayes?",
+        "Nêu các điều kiện của lược đồ Bernoulli và ý nghĩa của Pₙ(k)?"
       ],
       "materials": [
         {
           "id": "mat-1-1",
-          "title": "Giáo trình Chương 1: Xác suất cơ bản và các định lý (Bài 1–2)",
+          "title": "Giáo trình Chương 1: Biến cố ngẫu nhiên và xác suất (tr. 9–36)",
           "type": "pdf",
-          "url": "assets/materials/chuong-1.pdf",
-          "pages": 7,
+          "url": "assets/materials/giao-trinh-ly-thuyet-xac-suat-va-thong-ke-ung-dung.pdf",
+          "pages": 28,
           "status": "published"
         },
         {
           "id": "mat-1-2",
-          "title": "Ghi chú nhanh: Phân biệt xung khắc và độc lập",
+          "title": "Ghi chú nhanh: Xác suất đầy đủ & Bayes",
           "type": "note",
-          "url": "Xung khắc: A ∩ B = ∅ (không thể cùng xảy ra). Độc lập: P(A ∩ B) = P(A)·P(B) (việc A xảy ra không làm đổi xác suất B).",
+          "url": "Xác định hệ đầy đủ các giả thuyết H₁,...,Hₙ trước khi tính P(A) = Σ P(Hᵢ)P(A|Hᵢ), sau đó dùng Bayes để tính xác suất hậu nghiệm P(Hₖ|A).",
           "pages": 1,
           "status": "published"
         }
@@ -222,535 +222,412 @@
       "exercises": [
         {
           "id": "ex-1-1",
-          "question": "Trong kỳ thi 2 môn Toán và tiếng Anh, xác suất Paula đỗ Toán là 0,7, đỗ tiếng Anh là 0,6 và đỗ cả 2 môn là 0,4. Xác suất để Paula thi đỗ ít nhất một môn là:",
+          "question": "Cho hai biến cố A và B có P(A) = 0,7; P(B) = 0,6 và P(AB) = 0,4. Xác suất P(A + B) bằng:",
           "options": ["0,9", "1,3", "0,5", "0,1"],
           "correctIndex": 0,
           "errorType": "Sai công thức",
-          "explanation": "Áp dụng quy tắc cộng: P(A + B) = P(A) + P(B) - P(AB) = 0,7 + 0,6 - 0,4 = 0,9."
+          "explanation": "Áp dụng công thức cộng: P(A + B) = P(A) + P(B) - P(AB) = 0,7 + 0,6 - 0,4 = 0,9."
         },
         {
           "id": "ex-1-2",
-          "question": "Xác suất chuyến bay khởi hành đúng giờ P(A) = 0,83, đến đúng giờ P(B) = 0,82, khởi hành và đến đều đúng giờ P(AB) = 0,78. Xác suất đến đúng giờ biết đã khởi hành đúng giờ P(B|A) xấp xỉ:",
-          "options": ["0,9398", "0,9512", "0,7800", "0,6806"],
+          "question": "Một hộp có 6 bi trắng và 4 bi đen. Lấy ngẫu nhiên lần lượt không hoàn lại 2 bi. Xác suất cả 2 bi đều trắng là:",
+          "options": ["1/3", "9/25", "2/5", "3/10"],
           "correctIndex": 0,
           "errorType": "Sai công thức",
-          "explanation": "P(B|A) = P(AB) / P(A) = 0,78 / 0,83 ≈ 0,9398."
+          "explanation": "P = (6/10) × (5/9) = 30/90 = 1/3 (hoặc C(6,2)/C(10,2) = 15/45 = 1/3)."
         },
         {
           "id": "ex-1-3",
-          "question": "Một giải bóng đá có 12 đội tham gia, thi đấu đôi một với nhau (mỗi cặp gặp nhau 1 trận). Hỏi có bao nhiêu trận đấu của giải?",
-          "options": ["66", "132", "24", "144"],
+          "question": "Gieo một đồng xu cân đối 4 lần độc lập. Xác suất để có đúng 2 lần xuất hiện mặt sấp (áp dụng Bernoulli) là:",
+          "options": ["3/8", "1/4", "1/2", "1/16"],
           "correctIndex": 0,
           "errorType": "Sai điều kiện áp dụng",
-          "explanation": "Nhóm không tính thứ tự 2 đội lấy từ 12 đội là tổ hợp chập 2: C(12, 2) = 12×11/2 = 66."
+          "explanation": "P₄(2) = C(4,2) × (0,5)² × (0,5)² = 6 × 1/16 = 3/8."
         }
       ]
     },
     {
       "id": 2,
       "code": "CH02",
-      "title": "Biến ngẫu nhiên một chiều và hai chiều",
-      "shortTitle": "BNN 1D & 2D",
+      "title": "Đại lượng ngẫu nhiên và phân phối xác suất",
+      "shortTitle": "ĐLNN & Phân phối",
       "objectives": [
-        "Vận dụng công thức xác suất đầy đủ và công thức Bayes (phân biệt P(B_i|A) và P(A|B_i)).",
-        "Phân biệt biến ngẫu nhiên rời rạc và liên tục; sử dụng hàm phân phối f(x) và hàm tích lũy F(x).",
-        "Xác định phân phối đồng thời f(x, y), phân phối biên duyên g(x), h(y), phân phối có điều kiện và độc lập thống kê."
+        "Phân biệt đại lượng ngẫu nhiên (ĐLNN) rời rạc và liên tục; lập bảng phân phối xác suất, hàm mật độ f(x) và hàm phân phối F(x).",
+        "Tính các số đặc trưng: kỳ vọng E(X), phương sai V(X), độ lệch chuẩn σ(X), mốt, trung vị, giá trị tới hạn, hệ số bất đối xứng và độ nhọn.",
+        "Nhận diện và tính xác suất cho các quy luật phân phối quan trọng: Nhị thức B(n;p), Siêu bội H(N,K,n), Poisson P(μ), Đều U[a,b], Mũ, Chuẩn N(μ,σ²), Chi-bình phương χ²(n), Student St(n), Fisher F(n,m)."
       ],
-      "theory": "Biến ngẫu nhiên (BNN) là hàm số đặt tương ứng mỗi phần tử trong không gian mẫu với một số thực. BNN rời rạc có tập giá trị đếm được với Σ f(x) = 1; BNN liên tục có hàm mật độ f(x) ≥ 0 và ∫_{-∞}^{+∞} f(x)dx = 1. Với BNN hai chiều (X, Y), phân phối biên duyên thu được bằng tổng hoặc tích phân theo biến còn lại; X và Y độc lập thống kê khi và chỉ khi f(x, y) = g(x)h(y).",
+      "theory": "Đại lượng ngẫu nhiên X gán mỗi kết quả của không gian mẫu Ω với một số thực. ĐLNN rời rạc được mô tả bằng bảng phân phối xác suất pᵢ = P(X = xᵢ); ĐLNN liên tục được mô tả bằng hàm mật độ f(x) ≥ 0 thỏa ∫f(x)dx = 1 và hàm phân phối tích lũy F(x) = P(X ≤ x). Kỳ vọng E(X) đo vị trí trung tâm, phương sai V(X) = E(X²) - [E(X)]² đo mức độ phân tán. Khi X ~ N(μ, σ²), biến chuẩn hóa Z = (X - μ)/σ ~ N(0, 1).",
       "formulas": [
-        "P(B_i|A) = \\frac{P(B_i)P(A|B_i)}{\\sum_{j=1}^k P(B_j)P(A|B_j)}",
-        "F(x) = P(X \\le x), \\quad P(a < X < b) = \\int_a^b f(x)\\,dx",
-        "g(x) = \\int_{-\\infty}^{+\\infty} f(x, y)\\,dy, \\quad f(y|x) = \\frac{f(x, y)}{g(x)} \\quad (g(x) > 0)"
+        "E(X) = \\sum x_i p_i \\text{ (rời rạc)}, \\quad E(X) = \\int_{-\\infty}^{+\\infty} x f(x)\\,dx \\text{ (liên tục)}",
+        "V(X) = E(X^2) - [E(X)]^2, \\quad V(aX + b) = a^2 V(X)",
+        "Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)"
       ],
-      "example": "Một dây chuyền có 3 máy 1, 2, 3 sản xuất 30%, 45%, 25% sản phẩm với tỷ lệ phế phẩm tương ứng 3%, 4%, 2%. Theo công thức xác suất đầy đủ, tỷ lệ phế phẩm chung là P(A) = 0,3×0,03 + 0,45×0,04 + 0,25×0,02 = 0,032. Biết lấy ra phế phẩm, xác suất do máy 1 sản xuất là P(B₁|A) = 0,009 / 0,032 = 0,28125.",
+      "example": "Thời gian hoàn thành một tác vụ tuân theo phân phối Chuẩn X ~ N(50, 10²) (phút). Xác suất để tác vụ hoàn thành trong khoảng 40 đến 60 phút là P(40 ≤ X ≤ 60) = P(-1 ≤ Z ≤ 1) ≈ 0,6826 (68,26%).",
       "commonMistakes": [
-        "Quên điều kiện ∫_{-∞}^{+∞} f(x)dx = 1 hoặc ΣΣ f(x, y) = 1 khi tìm hằng số k.",
-        "Nhầm phân phối biên duyên g(x) với phân phối có điều kiện f(x|y) = f(x, y)/h(y).",
-        "Phán đoán X, Y độc lập mà không kiểm tra đẳng thức f(x, y) = g(x)·h(y)."
+        "Quên điều kiện ∑pᵢ = 1 hoặc ∫f(x)dx = 1 khi tìm hằng số k trong hàm mật độ.",
+        "Nhầm lẫn phương sai với độ lệch chuẩn (lấy σ² thay vì σ khi chuẩn hóa Z = (X - μ)/σ).",
+        "Nhầm phân phối Nhị thức B(n;p) (lấy mẫu có hoàn lại) với Siêu bội H(N,K,n) (lấy mẫu không hoàn lại từ tổng thể nhỏ)."
       ],
-      "graphGuide": "Dùng biểu đồ hình cây hoặc biểu đồ cột cho phân phối rời rạc f(x), và vẽ miền D trên mặt phẳng Oxy khi lấy tích phân kép của f(x, y).",
-      "summary": "Chương 2 (Bài 3–4 và phần đầu trang 8, trang 8–15) trình bày công thức Bayes, BNN một chiều rời rạc/liên tục, hàm phân phối tích lũy F(x) và BNN hai chiều (đồng thời, biên duyên, điều kiện, độc lập).",
+      "graphGuide": "Vẽ đồ thị hàm mật độ f(x) dạng hình chuông đối xứng qua μ với phân phối Chuẩn, và tô bóng miền diện tích dưới đường cong tương ứng xác suất P(a ≤ X ≤ b).",
+      "summary": "Chương 2 (tr. 37–77) trình bày khái niệm ĐLNN, phân phối xác suất rời rạc & liên tục, các số đặc trưng (kỳ vọng, phương sai, mốt, trung vị, giá trị tới hạn) và các quy luật phân phối xác suất quan trọng.",
       "reviewQuestions": [
-        "Phân biệt ý nghĩa giữa xác suất P(B₁|A) và P(A|B₁) trong công thức Bayes?",
-        "Nêu mối quan hệ giữa hàm phân phối tích lũy F(x) và hàm mật độ xác suất f(x)."
+        "Nêu ý nghĩa thực tiễn của kỳ vọng E(X) và độ lệch chuẩn σ(X)?",
+        "Khi nào có thể xấp xỉ phân phối Nhị thức B(n;p) bằng phân phối Poisson P(μ) hoặc phân phối Chuẩn?"
       ],
       "materials": [
         {
           "id": "mat-2-1",
-          "title": "Giáo trình Chương 2: Biến ngẫu nhiên 1 chiều và 2 chiều (Bài 3–4)",
+          "title": "Giáo trình Chương 2: Đại lượng ngẫu nhiên và phân phối xác suất (tr. 37–77)",
           "type": "pdf",
-          "url": "assets/materials/chuong-2.pdf",
-          "pages": 8,
+          "url": "assets/materials/giao-trinh-ly-thuyet-xac-suat-va-thong-ke-ung-dung.pdf",
+          "pages": 41,
+          "status": "published"
+        },
+        {
+          "id": "mat-2-2",
+          "title": "Bảng tóm tắt các phân phối thông dụng",
+          "type": "note",
+          "url": "B(n,p): E=np, V=npq; P(μ): E=μ, V=μ; U[a,b]: E=(a+b)/2, V=(b-a)²/12; N(μ,σ²): Z=(X-μ)/σ ~ N(0,1).",
+          "pages": 1,
           "status": "published"
         }
       ],
       "exercises": [
         {
           "id": "ex-2-1",
-          "question": "Ba máy 1, 2, 3 sản xuất tương ứng 30%, 45%, 25% sản phẩm với tỷ lệ phế phẩm 3%, 4%, 2%. Lấy ngẫu nhiên 1 sản phẩm, xác suất để nó là phế phẩm là:",
-          "options": ["0,032", "0,090", "0,030", "0,281"],
+          "question": "Nếu ĐLNN X có phương sai V(X) = 4 thì phương sai của Y = 3X - 2 bằng:",
+          "options": ["36", "12", "10", "34"],
           "correctIndex": 0,
           "errorType": "Sai công thức",
-          "explanation": "Áp dụng công thức xác suất đầy đủ: P(A) = 0,30×0,03 + 0,45×0,04 + 0,25×0,02 = 0,032."
+          "explanation": "V(aX + b) = a²V(X) = 3² × 4 = 36."
         },
         {
           "id": "ex-2-2",
-          "question": "Cho BNN liên tục X có hàm mật độ f(x) = kx² với x ∈ (-1, 2) và f(x) = 0 ngoài khoảng đó. Hằng số k bằng:",
-          "options": ["1/3", "1/9", "3", "1/2"],
+          "question": "Với X ~ B(n = 100; p = 0,2), kỳ vọng E(X) và phương sai V(X) lần lượt là:",
+          "options": ["20 và 16", "20 và 4", "80 và 16", "16 và 20"],
           "correctIndex": 0,
-          "errorType": "Sai phép tính",
-          "explanation": "Vì ∫_{-1}^{2} kx² dx = k·[x³/3]_{-1}^{2} = 3k = 1 nên k = 1/3."
+          "errorType": "Sai công thức",
+          "explanation": "E(X) = np = 100×0,2 = 20; V(X) = np(1-p) = 20×0,8 = 16."
         },
         {
           "id": "ex-2-3",
-          "question": "Hai biến ngẫu nhiên X và Y có phân phối đồng thời f(x, y) và phân phối biên duyên g(x), h(y) được gọi là độc lập thống kê khi và chỉ khi:",
-          "options": [
-            "f(x, y) = g(x)·h(y) với mọi (x, y)",
-            "f(x, y) = g(x) + h(y)",
-            "g(x) = h(y)",
-            "f(x|y) = f(y|x)"
-          ],
+          "question": "Nếu Z ~ N(0, 1) thì giá trị P(Z ≤ 0) bằng:",
+          "options": ["0,5", "0,6826", "0,95", "0"],
           "correctIndex": 0,
-          "errorType": "Sai điều kiện áp dụng",
-          "explanation": "Theo định nghĩa độc lập thống kê: f(x, y) = g(x)·h(y) với mọi (x, y) trong miền giá trị."
+          "errorType": "Sai đọc biểu đồ",
+          "explanation": "Đường cong chuẩn tắc N(0,1) đối xứng qua 0 nên diện tích bên trái 0 bằng 0,5."
         }
       ]
     },
     {
       "id": 3,
       "code": "CH03",
-      "title": "Các số đặc trưng của biến ngẫu nhiên",
-      "shortTitle": "Số đặc trưng BNN",
+      "title": "Mẫu ngẫu nhiên và bài toán ước lượng",
+      "shortTitle": "Mẫu & Ước lượng",
       "objectives": [
-        "Tính kỳ vọng μ = E(X), phương sai σ² và độ lệch chuẩn σ của biến ngẫu nhiên một chiều.",
-        "Vận dụng tính chất E(aX + bY) = aE(X) + bE(Y) và σ²(aX + b) = a²σ²(X).",
-        "Tính Covariance σ_XY và hệ số tương quan ρ_XY cho biến ngẫu nhiên hai chiều."
+        "Hiểu khái niệm tổng thể, mẫu ngẫu nhiên và cách trình bày kết quả điều tra bằng bảng tần số, biểu đồ và các đặc trưng mẫu (x̄, s², s, tỷ lệ mẫu f).",
+        "Nắm vững tính chất ước lượng điểm (không chệch, vững, hiệu quả).",
+        "Xây dựng khoảng tin cậy cho kỳ vọng μ (biết σ và chưa biết σ), phương sai σ², tỷ lệ p và xác định cỡ mẫu cần thiết."
       ],
-      "theory": "Kỳ vọng μ = E(X) là tâm của phân phối xác suất, đại diện cho giá trị trung bình của X. Phương sai σ² = E(X - μ)² = E(X²) - μ² biểu thị độ phân tán quanh μ. Với BNN hai chiều (X, Y), Covariance σ_XY = E(XY) - μ_X·μ_Y đo hướng liên hệ nhưng phụ thuộc đơn vị đo; hệ số tương quan ρ_XY = σ_XY / (σ_X·σ_Y) ∈ [-1, 1] chuẩn hóa mức độ liên hệ tuyến tính không phụ thuộc đơn vị đo.",
+      "theory": "Từ tổng thể nghiên cứu, ta rút ra mẫu ngẫu nhiên kích thước n. Trung bình mẫu x̄ và phương sai mẫu hiệu chỉnh s² là các ước lượng không chệch của μ và σ². Khoảng tin cậy độ tin cậy (1 - α) cho μ khi biết σ dùng phân phối Chuẩn tắc z_{α/2}; khi chưa biết σ dùng phân phối Student t_{α/2}(n-1). Khoảng tin cậy cho tỷ lệ p (cỡ mẫu lớn) là f ± z_{α/2}√(f(1-f)/n); khoảng tin cậy cho phương sai σ² dùng phân phối Chi-bình phương χ²(n-1).",
       "formulas": [
-        "\\mu = E(X) = \\sum_x x f(x), \\quad \\sigma^2 = E(X^2) - \\mu^2",
-        "\\sigma^2(aX + b) = a^2\\sigma^2(X), \\quad E(aX + bY) = aE(X) + bE(Y)",
-        "\\sigma_{XY} = E(XY) - \\mu_X\\mu_Y, \\quad \\rho_{XY} = \\frac{\\sigma_{XY}}{\\sigma_X \\sigma_Y}"
+        "\\bar{x} \\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}} \\quad (\\text{biết } \\sigma), \\qquad \\bar{x} \\pm t_{\\alpha/2}^{(n-1)}\\frac{s}{\\sqrt{n}} \\quad (\\text{chưa biết } \\sigma)",
+        "f \\pm z_{\\alpha/2}\\sqrt{\\frac{f(1-f)}{n}}, \\qquad n \\ge \\left(\\frac{z_{\\alpha/2} \\cdot s}{\\varepsilon}\\right)^2",
+        "\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2}(n-1)} < \\sigma^2 < \\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2}(n-1)}"
       ],
-      "example": "Kiểm tra ngẫu nhiên 100 hộp sữa có khối lượng 490, 495, 500, 505, 510 gam với số hộp tương ứng 15, 19, 28, 22, 16: khối lượng trung bình mẫu là x̄ = (490×15 + 495×19 + 500×28 + 505×22 + 510×16)/100 = 500,25 gam.",
+      "example": "Khảo sát chi tiêu của n = 25 sinh viên thu được x̄ = 4,0 triệu đồng, độ lệch chuẩn hiệu chỉnh s = 0,6 triệu đồng. Với độ tin cậy 95% (t_{0,025}^{(24)} = 2,064), khoảng tin cậy cho chi tiêu trung bình là 4,0 ± 2,064 × (0,6 / √25) = [3,752; 4,248] triệu đồng.",
       "commonMistakes": [
-        "Nhầm σ²(aX + b) thành a·σ²(X) + b thay vì a²·σ²(X).",
-        "Quên trừ tích μ_X·μ_Y khi tính σ_XY = E(XY) - μ_X·μ_Y.",
-        "Nghĩ rằng σ_XY = 0 luôn đồng nghĩa X và Y độc lập thống kê."
+        "Dùng z_{α/2} thay cho t_{α/2}(n-1) khi chưa biết σ và cỡ mẫu nhỏ.",
+        "Nhầm giữa độ tin cậy (1 - α) với mức ý nghĩa α khi tra bảng giá trị tới hạn.",
+        "Làm tròn xuống thay vì làm tròn lên khi tính cỡ mẫu tối thiểu n."
       ],
-      "graphGuide": "Quan sát tâm phân phối tại μ = E(X) và độ phân tán σ; với cặp (X, Y), dấu của σ_XY và ρ_XY cho biết quan hệ thuận (+) hay nghịch (-).",
-      "summary": "Chương 3 (§5–§6, trang 15–20) trình bày kỳ vọng, phương sai, độ lệch chuẩn của BNN 1 chiều và kỳ vọng hàm 2 biến, covariance σ_XY, hệ số tương quan ρ_XY của BNN 2 chiều.",
+      "graphGuide": "Dùng biểu đồ tần số (Histogram) hoặc biểu đồ hộp (Boxplot) để quan sát phân bố dữ liệu mẫu và phát hiện giá trị ngoại lai trước khi ước lượng.",
+      "summary": "Chương 3 (tr. 78–121) trình bày mẫu ngẫu nhiên, cách trình bày kết quả điều tra, bài toán ước lượng điểm, khoảng tin cậy cho trung bình, phương sai, tỷ lệ và bài toán xác định cỡ mẫu.",
       "reviewQuestions": [
-        "Tại sao hệ số tương quan ρ_XY không phụ thuộc vào đơn vị đo của X và Y?",
-        "Nếu X và Y độc lập thì E(XY) và σ_XY bằng bao nhiêu?"
+        "Khi tăng độ tin cậy (1 - α) mà giữ nguyên cỡ mẫu n thì độ rộng khoảng tin cậy thay đổi thế nào?",
+        "Tại sao khi tính cỡ mẫu tối thiểu luôn phải làm tròn lên số nguyên gần nhất?"
       ],
       "materials": [
         {
           "id": "mat-3-1",
-          "title": "Giáo trình Chương 3: Các số đặc trưng của BNN (§5–§6)",
+          "title": "Giáo trình Chương 3: Mẫu ngẫu nhiên và bài toán ước lượng (tr. 78–121)",
           "type": "pdf",
-          "url": "assets/materials/chuong-3.pdf",
-          "pages": 6,
+          "url": "assets/materials/giao-trinh-ly-thuyet-xac-suat-va-thong-ke-ung-dung.pdf",
+          "pages": 44,
+          "status": "published"
+        },
+        {
+          "id": "mat-3-2",
+          "title": "Ghi chú: Chọn phân phối z hay Student t",
+          "type": "note",
+          "url": "Biết σ (hoặc n ≥ 30 xấp xỉ) → dùng z_{α/2}. Chưa biết σ và tổng thể chuẩn → dùng t_{α/2}(n-1).",
+          "pages": 1,
           "status": "published"
         }
       ],
       "exercises": [
         {
           "id": "ex-3-1",
-          "question": "Cho BNN X có bảng phân phối: x = 1, 2, 3 với f(x) tương ứng 0,3; 0,4; 0,3. Kỳ vọng μ và phương sai σ² của X lần lượt là:",
-          "options": ["2,0 và 0,6", "2,0 và 4,6", "1,5 và 0,6", "2,0 và 0,77"],
+          "question": "Khi kích thước mẫu n tăng gấp 4 lần, sai số chuẩn s/√n của trung bình mẫu x̄ sẽ:",
+          "options": ["Giảm đi 2 lần", "Giảm đi 4 lần", "Tăng lên 2 lần", "Không đổi"],
           "correctIndex": 0,
           "errorType": "Sai phép tính",
-          "explanation": "μ = 1(0,3) + 2(0,4) + 3(0,3) = 2,0; E(X²) = 1(0,3) + 4(0,4) + 9(0,3) = 4,6 ⇒ σ² = 4,6 - 2,0² = 0,6."
+          "explanation": "Mẫu số chứa √n nên khi n tăng 4 lần, √(4n) = 2√n, sai số chuẩn giảm 2 lần."
         },
         {
           "id": "ex-3-2",
-          "question": "Nếu biến ngẫu nhiên X có phương sai σ²(X) = 2, thì phương sai của g(X) = 6X + 2 bằng:",
-          "options": ["72", "12", "14", "74"],
+          "question": "Giữ nguyên mẫu và độ lệch chuẩn, nếu tăng độ tin cậy từ 90% lên 99% thì khoảng tin cậy sẽ:",
+          "options": ["Rộng hơn", "Hẹp hơn", "Không đổi", "Bằng 0"],
           "correctIndex": 0,
-          "errorType": "Sai công thức",
-          "explanation": "Áp dụng công thức σ²(aX + b) = a²σ²(X) = 6² × 2 = 36 × 2 = 72."
+          "errorType": "Sai suy luận",
+          "explanation": "Độ tin cậy cao hơn đòi hỏi giá trị tới hạn z_{α/2} hoặc t_{α/2} lớn hơn nên khoảng tin cậy rộng hơn."
         },
         {
           "id": "ex-3-3",
-          "question": "Phát biểu nào sau đây đúng về hệ số tương quan ρ_XY?",
-          "options": [
-            "-1 ≤ ρ_XY ≤ 1 và không phụ thuộc đơn vị đo",
-            "ρ_XY có thể vượt quá 1 nếu covariance lớn",
-            "ρ_XY = 0 thì X và Y luôn độc lập thống kê",
-            "ρ_XY có đơn vị đo là tích đơn vị của X và Y"
-          ],
+          "question": "Ước lượng khoảng tin cậy cho phương sai σ² của tổng thể chuẩn sử dụng phân phối nào?",
+          "options": ["Chi-bình phương χ²(n-1)", "Student St(n-1)", "Chuẩn tắc N(0,1)", "Fisher F(n,m)"],
           "correctIndex": 0,
-          "errorType": "Sai suy luận",
-          "explanation": "Hệ số tương quan ρ_XY = σ_XY / (σ_X·σ_Y) luôn thỏa -1 ≤ ρ_XY ≤ 1 và không phụ thuộc đơn vị đo."
+          "errorType": "Sai điều kiện áp dụng",
+          "explanation": "Thống kê (n-1)S²/σ² tuân theo phân phối Chi-bình phương với n - 1 bậc tự do."
         }
       ]
     },
     {
       "id": 4,
       "code": "CH04",
-      "title": "Các phân phối xác suất thông dụng",
-      "shortTitle": "Phân phối thông dụng",
+      "title": "Kiểm định giả thuyết thống kê",
+      "shortTitle": "Kiểm định giả thuyết",
       "objectives": [
-        "Nhận dạng phép thử Bernoulli và tính xác suất, kỳ vọng, phương sai của phân phối Nhị thức B(n, p).",
-        "Áp dụng phân phối Siêu bội khi lấy mẫu không hoàn lại từ tổng thể hữu hạn N phần tử.",
-        "Sử dụng hàm mật độ phân phối Chuẩn N(μ, σ²), chuẩn hóa Z = (X - μ)/σ và tra bảng A3 thuận/ngược."
+        "Phát biểu giả thuyết không H₀, đối thuyết H₁; phân biệt sai lầm loại I (α), sai lầm loại II (β) và phương pháp p-value.",
+        "Thực hiện kiểm định tham số 1 mẫu cho giá trị trung bình μ, tỷ lệ p và phương sai σ².",
+        "Thực hiện bài toán so sánh 2 tổng thể (2 trung bình, 2 tỷ lệ, 2 phương sai) và các kiểm định phi tham số (χ² độc lập, χ² phù hợp, Wilcoxon, Kruskal-Wallis)."
       ],
-      "theory": "Bài 7 giới thiệu ba phân phối thông dụng: (1) Phân phối Nhị thức cho số lần thành công trong n phép thử Bernoulli độc lập với μ = np, σ² = npq; (2) Phân phối Siêu bội cho số phần tử thành công trong mẫu cỡ n chọn không hoàn lại từ N phần tử có k thành công; (3) Phân phối Chuẩn N(μ, σ²) dạng hình chuông đối xứng quanh μ, chuẩn hóa về Z = (X - μ)/σ ~ N(0, 1) để tra bảng A3.",
+      "theory": "Kiểm định giả thuyết kiểm tra tính hợp lý của giả thuyết H₀ ở mức ý nghĩa α. Sai lầm loại I là bác bỏ H₀ khi H₀ đúng (xác suất α); sai lầm loại II là chấp nhận H₀ khi H₀ sai (xác suất β). Quy tắc p-value: bác bỏ H₀ nếu p-value ≤ α. Ngoài kiểm định tham số (Z, t, χ², F), chương còn trình bày các kiểm định phi tham số khi không thỏa giả định phân phối chuẩn như Wilcoxon (so sánh 2 nhóm) và Kruskal-Wallis (so sánh từ 3 nhóm trở lên).",
       "formulas": [
-        "P(X = x) = C_n^x p^x q^{n-x}, \\quad \\mu = np, \\quad \\sigma^2 = npq \\; (q = 1 - p)",
-        "P(X = x) = \\frac{C_k^x C_{N-k}^{n-x}}{C_N^n}, \\quad \\mu = \\frac{nk}{N}",
-        "Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1), \\quad f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}"
+        "t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}} \\sim St(n-1), \\qquad z = \\frac{f - p_0}{\\sqrt{p_0(1-p_0)/n}}",
+        "F = \\frac{s_1^2}{s_2^2} \\sim F(n_1-1, n_2-1), \\qquad \\chi^2 = \\sum \\frac{(O_i - E_i)^2}{E_i}",
+        "p\\text{-value} \\le \\alpha \\implies \\text{Bác bỏ } H_0"
       ],
-      "example": "Một loại pin có tuổi thọ phân phối chuẩn với trung bình μ = 3 năm và độ lệch chuẩn σ = 0,5 năm. Xác suất pin có tuổi thọ ít hơn 2,3 năm là P(X < 2,3) = P(Z < (2,3 - 3)/0,5) = P(Z < -1,4) ≈ 0,0808.",
+      "example": "Kiểm tra khối lượng trung bình 16 gói cà phê định mức μ₀ = 250g thu được x̄ = 248,6g, s = 0,9g. Với H₀: μ = 250, H₁: μ < 250, mức ý nghĩa α = 0,05: t = (248,6 - 250)/(0,9/√16) = -6,22 < -t_{0,05}^{(15)} = -1,753. Suy ra bác bỏ H₀, dây chuyền đóng thiếu trọng lượng.",
       "commonMistakes": [
-        "Dùng phân phối Nhị thức khi lấy mẫu không hoàn lại từ lô hàng kích thước N nhỏ (phải dùng phân phối Siêu bội).",
-        "Quên chuẩn hóa Z = (X - μ)/σ hoặc nhầm phương sai σ² với độ lệch chuẩn σ.",
-        "Nhầm chiều diện tích trong bảng A3 (bảng A3 cho P(Z < z) bên trái z)."
+        "Nhầm miền bác bỏ hai phía (|t| > t_{α/2}) với một phía (t > t_α hoặc t < -t_α).",
+        "Kết luận 'chứng minh H₀ đúng' thay vì 'chưa đủ cơ sở bác bỏ H₀'.",
+        "Dùng kiểm định tham số cho dữ liệu lệch mạnh hoặc cỡ mẫu rất nhỏ thay vì kiểm định phi tham số."
       ],
-      "graphGuide": "Đường cong chuẩn đạt cực đại 1/(σ√(2π)) tại x = μ, đối xứng qua μ, có 2 điểm uốn tại x = μ ± σ và tiệm cận trục hoành. Có thể thực hành trực tiếp trên Visual Lab.",
-      "summary": "Chương 4 (Bài 7, trang 20–23) tổng hợp phân phối Nhị thức, phân phối Siêu bội (rời rạc) và phân phối Chuẩn cùng kỹ năng chuẩn hóa Z và tra bảng A3.",
+      "graphGuide": "Vẽ phân phối thống kê kiểm định dưới H₀, đánh dấu vùng bác bỏ (đuôi trái, đuôi phải hoặc hai đuôi) với diện tích α và vị trí giá trị quan sát để so sánh trực quan.",
+      "summary": "Chương 4 (tr. 122–187) trình bày nguyên lý kiểm định giả thuyết, kiểm định trung bình, tỷ lệ, phương sai, bài toán so sánh 2 mẫu và các kiểm định phi tham số (Chi-bình phương, Wilcoxon, Kruskal-Wallis).",
       "reviewQuestions": [
-        "Phân biệt khi nào dùng phân phối Nhị thức và khi nào dùng phân phối Siêu bội?",
-        "Nêu 5 tính chất của đường cong chuẩn N(μ, σ²)."
+        "Phân biệt sai lầm loại I và sai lầm loại II trong kiểm định giả thuyết?",
+        "Khi nào cần dùng kiểm định phi tham số (Wilcoxon, Kruskal-Wallis) thay cho kiểm định t?"
       ],
       "materials": [
         {
           "id": "mat-4-1",
-          "title": "Giáo trình Chương 4: Các phân phối xác suất thông dụng (Bài 7)",
+          "title": "Giáo trình Chương 4: Kiểm định giả thuyết thống kê (tr. 122–187)",
           "type": "pdf",
-          "url": "assets/materials/chuong-4.pdf",
-          "pages": 4,
+          "url": "assets/materials/giao-trinh-ly-thuyet-xac-suat-va-thong-ke-ung-dung.pdf",
+          "pages": 66,
           "status": "published"
         },
         {
           "id": "mat-4-2",
-          "title": "Video minh họa tra bảng chuẩn A3 (Bản nháp GV)",
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=rzFX5NWojp0",
-          "pages": 0,
-          "status": "draft"
+          "title": "Ghi chú: Tóm tắt tiêu chuẩn kiểm định tham số & phi tham số",
+          "type": "note",
+          "url": "1 mẫu (μ: Z/t; p: Z; σ²: χ²). 2 mẫu (μ₁-μ₂: Z/t; p₁-p₂: Z; σ₁²/σ₂²: F). Phi tham số: χ² độc lập/phù hợp, Wilcoxon, Kruskal-Wallis.",
+          "pages": 1,
+          "status": "published"
         }
       ],
       "exercises": [
         {
           "id": "ex-4-1",
-          "question": "Xác suất để một bệnh nhân sống sót sau khi mắc bệnh hiếm là 0,4. Trong 15 người mắc độc lập, kỳ vọng μ và phương sai σ² số người sống sót lần lượt là:",
-          "options": ["6 và 3,6", "6 và 2,4", "9 và 3,6", "6 và 1,9"],
+          "question": "Sai lầm loại I trong kiểm định giả thuyết xảy ra khi:",
+          "options": [
+            "Bác bỏ H₀ trong khi H₀ đúng",
+            "Không bác bỏ H₀ trong khi H₀ sai",
+            "Cỡ mẫu n quá nhỏ",
+            "p-value > α"
+          ],
           "correctIndex": 0,
-          "errorType": "Sai công thức",
-          "explanation": "Áp dụng phân phối Nhị thức B(15; 0,4): μ = np = 15×0,4 = 6 và σ² = npq = 15×0,4×0,6 = 3,6."
+          "errorType": "Sai điều kiện áp dụng",
+          "explanation": "Sai lầm loại I là bác bỏ giả thuyết đúng H₀ với xác suất tối đa bằng mức ý nghĩa α."
         },
         {
           "id": "ex-4-2",
-          "question": "Một lô hàng có 40 sản phẩm, trong đó có 3 phế phẩm. Kiểm tra ngẫu nhiên không hoàn lại mẫu 5 sản phẩm. Số phế phẩm X trong mẫu tuân theo phân phối nào?",
-          "options": ["Phân phối Siêu bội", "Phân phối Nhị thức", "Phân phối Chuẩn", "Phân phối Poisson"],
+          "question": "Khi kiểm định giả thuyết ở mức ý nghĩa α = 0,05 và thu được p-value = 0,018, kết luận đúng là:",
+          "options": [
+            "Bác bỏ H₀",
+            "Chấp nhận H₀",
+            "Chưa đủ thông tin kết luận",
+            "Tăng mức ý nghĩa lên 0,10"
+          ],
           "correctIndex": 0,
-          "errorType": "Sai điều kiện áp dụng",
-          "explanation": "Lấy mẫu không hoàn lại cỡ n = 5 từ tổng thể hữu hạn N = 40 có k = 3 phế phẩm là bài toán phân phối Siêu bội."
+          "errorType": "Sai suy luận",
+          "explanation": "Vì p-value = 0,018 ≤ α = 0,05 nên ta bác bỏ H₀."
         },
         {
           "id": "ex-4-3",
-          "question": "Một loại bóng đèn có tuổi thọ phân phối chuẩn với trung bình μ = 800 giờ và độ lệch chuẩn σ = 40 giờ. Giá trị Z tương ứng với x = 834 giờ là:",
-          "options": ["0,85", "0,55", "-0,85", "1,18"],
+          "question": "Kiểm định phi tham số nào dùng để so sánh phân bố của k ≥ 3 nhóm độc lập khi không thỏa giả định chuẩn?",
+          "options": ["Kruskal-Wallis", "Student t hai mẫu", "Fisher F", "Z một mẫu"],
           "correctIndex": 0,
-          "errorType": "Sai phép tính",
-          "explanation": "Chuẩn hóa Z = (x - μ)/σ = (834 - 800)/40 = 34/40 = 0,85."
+          "errorType": "Sai điều kiện áp dụng",
+          "explanation": "Kiểm định Kruskal-Wallis là mở rộng phi tham số của ANOVA một yếu tố cho từ 3 nhóm độc lập trở lên."
         }
       ]
     },
     {
       "id": 5,
       "code": "CH05",
-      "title": "Mẫu và thống kê mẫu",
-      "shortTitle": "Mẫu & Thống kê mẫu",
+      "title": "Phân tích phương sai (ANOVA)",
+      "shortTitle": "Phân tích phương sai",
       "objectives": [
-        "Phân biệt tổng thể, mẫu ngẫu nhiên cỡ n và tính các thống kê mẫu: trung bình x̄, median, mode, phương sai s², tỷ lệ p̂.",
-        "Hiểu và vận dụng Định lý Giới hạn Trung tâm cho trung bình mẫu X̄ và hiệu hai trung bình X̄₁ - X̄₂.",
-        "Sử dụng phân phối Khi bình phương χ²(n - 1) cho thống kê phương sai mẫu (n - 1)S²/σ²."
+        "Hiểu bản chất phân tích phương sai (ANOVA) để so sánh trung bình của từ 3 tổng thể trở lên và các giả định (độc lập, chuẩn, phương sai đồng nhất).",
+        "Thiết lập bảng ANOVA một yếu tố (One-way ANOVA): tính SSW, SSB, SST, MSW, MSB và thống kê kiểm định F.",
+        "Thực hiện phân tích phương sai hai yếu tố (Two-way ANOVA) trong trường hợp không lặp và có lặp (kiểm tra hiệu ứng tương tác)."
       ],
-      "theory": "Tổng thể gồm toàn bộ quan sát quan tâm, còn mẫu là tập con cỡ n rút ra từ tổng thể. Các thống kê mẫu quan trọng gồm x̄, median, mode, phương sai mẫu s² = Σ(x_i - x̄)²/(n - 1), độ lệch chuẩn mẫu s và tỷ lệ mẫu p̂ = X/n. Theo Định lý Giới hạn Trung tâm, với cỡ mẫu lớn (n ≥ 30) hoặc tổng thể chuẩn, thống kê Z = (X̄ - μ)/(σ/√n) tuân theo (hoặc xấp xỉ) phân phối chuẩn tiêu chuẩn N(0, 1). Nếu tổng thể chuẩn, (n - 1)S²/σ² ~ χ²(n - 1).",
+      "theory": "Phân tích phương sai (ANOVA) kiểm định giả thuyết H₀: μ₁ = μ₂ = ... = μₖ bằng cách phân tách tổng bình phương sai lệch toàn phần SST thành tổng bình phương giữa các nhóm SSB (do yếu tố khảo sát) và tổng bình phương trong nội bộ nhóm SSW (do sai số ngẫu nhiên): SST = SSB + SSW. Thống kê kiểm định F = MSB / MSW tuân theo phân phối Fisher F(k - 1, N - k) dưới H₀. ANOVA hai yếu tố mở rộng để đánh giá đồng thời ảnh hưởng của yếu tố A, yếu tố B và tương tác A×B (khi có lặp).",
       "formulas": [
-        "\\bar{x} = \\frac{1}{n}\\sum_{i=1}^n x_i, \\quad s^2 = \\frac{\\sum_{i=1}^n (x_i - \\bar{x})^2}{n - 1}",
-        "Z = \\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}} \\sim N(0, 1) \\quad (n \\to \\infty)",
-        "\\chi^2 = \\frac{(n - 1)S^2}{\\sigma^2} \\sim \\chi^2(n - 1)"
+        "SST = SSB + SSW, \\quad MSB = \\frac{SSB}{k - 1}, \\quad MSW = \\frac{SSW}{N - k}",
+        "F = \\frac{MSB}{MSW} \\sim F(k - 1, N - k)",
+        "\\text{Bác bỏ } H_0 \\text{ nếu } F > F_{\\alpha}(k-1, N-k)"
       ],
-      "example": "Bóng điện có tuổi thọ chuẩn với μ = 800 giờ, σ = 40 giờ. Khi lấy mẫu n = 16 bóng, sai số chuẩn của trung bình mẫu là σ_X̄ = 40/√16 = 10 giờ, nên xác suất tuổi thọ trung bình nằm trong [775, 825] là P(-2,5 < Z < 2,5) ≈ 0,9876.",
+      "example": "So sánh doanh số trung bình tại 3 khu vực bán hàng (mỗi khu vực 10 cửa hàng, N = 30). Bảng ANOVA cho SSB = 120, SSW = 270 ⇒ MSB = 120/2 = 60, MSW = 270/27 = 10 ⇒ F = 60/10 = 6,0 > F_{0,05}(2, 27) ≈ 3,35. Kết luận có sự khác biệt có ý nghĩa thống kê giữa ít nhất hai khu vực.",
       "commonMistakes": [
-        "Chia cho n thay vì (n - 1) khi tính phương sai mẫu s².",
-        "Quên chia σ cho √n khi tính xác suất cho trung bình mẫu X̄.",
-        "Dùng sai số bậc tự do (n thay vì n - 1) cho phân phối Khi bình phương của S²."
+        "Thực hiện nhiều kiểm định t từng cặp thay cho ANOVA làm phồng xác suất sai lầm loại I toàn cục.",
+        "Nhầm bậc tự do giữa nhóm (k - 1) và trong nhóm (N - k) khi tra bảng F.",
+        "Bỏ qua kiểm tra điều kiện đồng nhất phương sai (homogeneity of variances) trước khi chạy ANOVA."
       ],
-      "graphGuide": "So sánh phân phối của X (độ lệch σ) và X̄ (độ lệch σ/√n): khi n tăng gấp 4 lần, độ phân tán của trung bình mẫu thu hẹp đi một nửa.",
-      "summary": "Chương 5 (Bài 8, trang 24–27) trình bày tổng thể, mẫu, các thống kê mẫu (x̄, median, mode, s², p̂), Định lý Giới hạn Trung tâm và phân phối mẫu của S².",
+      "graphGuide": "Dùng biểu đồ hộp (Boxplot) song song cho từng nhóm hoặc biểu đồ đường trung bình (Interaction Plot) trong ANOVA hai yếu tố để trực quan hóa chênh lệch giữa các nhóm.",
+      "summary": "Chương 5 (tr. 188–220) trình bày phương pháp phân tích phương sai một yếu tố và phân tích phương sai hai yếu tố (không lặp và có lặp) cùng cách lập bảng ANOVA.",
       "reviewQuestions": [
-        "Khi n < 30 thì phép xấp xỉ chuẩn đối với X̄ chỉ tốt trong điều kiện nào?",
-        "Mode có nhất thiết tồn tại hoặc duy nhất trong một mẫu số liệu không?"
+        "Tại sao khi so sánh trung bình của k ≥ 3 nhóm nên dùng ANOVA thay vì thực hiện nhiều kiểm định t hai mẫu?",
+        "Trong ANOVA hai yếu tố có lặp, ý nghĩa của hạng tử tương tác giữa hai yếu tố là gì?"
       ],
       "materials": [
         {
           "id": "mat-5-1",
-          "title": "Giáo trình Chương 5: Mẫu và thống kê mẫu (Bài 8)",
+          "title": "Giáo trình Chương 5: Phân tích phương sai (tr. 188–220)",
           "type": "pdf",
-          "url": "assets/materials/chuong-5.pdf",
-          "pages": 4,
+          "url": "assets/materials/giao-trinh-ly-thuyet-xac-suat-va-thong-ke-ung-dung.pdf",
+          "pages": 33,
+          "status": "published"
+        },
+        {
+          "id": "mat-5-2",
+          "title": "Ghi chú: Cấu trúc bảng ANOVA một yếu tố",
+          "type": "note",
+          "url": "Nguồn biến thiên: Giữa nhóm (SSB, df=k-1, MSB) và Trong nhóm (SSW, df=N-k, MSW). Thống kê F = MSB/MSW.",
+          "pages": 1,
           "status": "published"
         }
       ],
       "exercises": [
         {
           "id": "ex-5-1",
-          "question": "Khoảng thời gian đợi (phút) của 10 bệnh nhân là: 5, 11, 9, 5, 10, 15, 6, 10, 5, 10. Trung bình mẫu x̄ và mode của mẫu là:",
-          "options": [
-            "x̄ = 8,6; mode là 5 và 10",
-            "x̄ = 8,6; mode duy nhất là 10",
-            "x̄ = 9,0; mode là 5",
-            "x̄ = 8,2; không có mode"
-          ],
+          "question": "Trong phân tích phương sai một yếu tố với k = 4 nhóm và tổng cộng N = 24 quan sát, bậc tự do của MSB và MSW lần lượt là:",
+          "options": ["3 và 20", "4 và 20", "3 và 24", "4 và 23"],
           "correctIndex": 0,
-          "errorType": "Sai phép tính",
-          "explanation": "x̄ = 86/10 = 8,6. Hai giá trị 5 và 10 cùng xuất hiện nhiều nhất (3 lần) nên mẫu có hai mode là 5 và 10."
+          "errorType": "Sai công thức",
+          "explanation": "Bậc tự do giữa nhóm là k - 1 = 3; bậc tự do trong nhóm là N - k = 24 - 4 = 20."
         },
         {
           "id": "ex-5-2",
-          "question": "Một công ty sản xuất bóng điện có tuổi thọ chuẩn μ = 800 giờ, σ = 40 giờ. Nếu lấy mẫu n = 16 bóng thì độ lệch chuẩn của trung bình mẫu X̄ bằng:",
-          "options": ["10 giờ", "40 giờ", "2,5 giờ", "20 giờ"],
+          "question": "Đẳng thức phân tách tổng bình phương sai lệch trong ANOVA một yếu tố là:",
+          "options": ["SST = SSB + SSW", "SST = SSB × SSW", "SSW = SST + SSB", "MSB = MSW + SST"],
           "correctIndex": 0,
           "errorType": "Sai công thức",
-          "explanation": "σ_X̄ = σ / √n = 40 / √16 = 10 giờ."
+          "explanation": "Tổng bình phương toàn phần SST bằng tổng bình phương giữa nhóm SSB cộng tổng bình phương trong nhóm SSW."
         },
         {
           "id": "ex-5-3",
-          "question": "Nếu S² là phương sai của mẫu ngẫu nhiên n = 25 quan sát từ tổng thể chuẩn có σ² = 6, thì thống kê χ² = (n - 1)S² / σ² có phân phối Khi bình phương với số bậc tự do là:",
-          "options": ["24", "25", "26", "23"],
+          "question": "Giả thuyết H₀ trong ANOVA một yếu tố so sánh k nhóm có dạng:",
+          "options": [
+            "μ₁ = μ₂ = ... = μₖ",
+            "Tồn tại ít nhất hai μᵢ khác nhau",
+            "σ₁² ≠ σ₂²",
+            "Các nhóm có cỡ mẫu bằng nhau"
+          ],
           "correctIndex": 0,
           "errorType": "Sai điều kiện áp dụng",
-          "explanation": "Theo định lý phân phối mẫu của S², số bậc tự do là ν = n - 1 = 25 - 1 = 24."
+          "explanation": "H₀ khẳng định trung bình của tất cả k tổng thể là bằng nhau."
         }
       ]
     },
     {
       "id": 6,
       "code": "CH06",
-      "title": "Ước lượng tham số",
-      "shortTitle": "Ước lượng tham số",
+      "title": "Phân tích dãy số thời gian",
+      "shortTitle": "Dãy số thời gian",
       "objectives": [
-        "Phân biệt ước lượng điểm và khoảng tin cậy (1 - α)100% cho trung bình μ (biết σ, mẫu lớn n ≥ 30, mẫu nhỏ n < 30 dùng t).",
-        "Xác định cỡ mẫu tối thiểu n để sai số ước lượng không vượt quá e cho trước.",
-        "Xây dựng khoảng tin cậy cho hiệu hai trung bình (μ₁ - μ₂), một tỷ lệ p và hiệu hai tỷ lệ (p₁ - p₂)."
+        "Hiểu khái niệm dãy số thời gian, các thành phần (xu thế, chu kỳ, thời vụ, ngẫu nhiên) và tính các chỉ tiêu phân tích (lượng tăng/giảm tuyệt đối, tốc độ phát triển, tốc độ tăng/giảm, giá trị tuyệt đối của 1% tăng).",
+        "Xây dựng các mô hình hàm xu thế: tuyến tính, bậc 2 (parabol), hàm mũ và hàm hypebol bằng phương pháp bình phương tối thiểu.",
+        "Thực hiện dự báo ngắn hạn theo dãy số thời gian (tốc độ phát triển bình quân, lượng tăng tuyệt đối bình quân, ngoại suy hàm xu thế)."
       ],
-      "theory": "Ước lượng điểm dùng một giá trị đơn θ̂; ước lượng khoảng tìm (θ̂₁, θ̂₂) sao cho P(θ̂₁ < θ < θ̂₂) = 1 - α. Với trung bình μ: dùng z_{α/2} khi biết σ hoặc chưa biết σ nhưng n ≥ 30; dùng t_{α/2} (ν = n - 1 bậc tự do) khi tổng thể chuẩn, chưa biết σ và n < 30. Với tỷ lệ mẫu lớn, khoảng tin cậy là p̂ ± z_{α/2}√(p̂q̂/n).",
+      "theory": "Dãy số thời gian là tập hợp các giá trị của chỉ tiêu thống kê được sắp xếp theo thứ tự thời gian y₁, y₂, ..., yₙ. Các chỉ tiêu cơ bản gồm mức độ bình quân, lượng tăng giảm tuyệt đối liên hoàn/định gốc (δᵢ = yᵢ - yᵢ₋₁), tốc độ phát triển (tᵢ = yᵢ / yᵢ₋₁) và tốc độ tăng (aᵢ = tᵢ - 1). Để mô tả xu hướng dài hạn, ta ước lượng hàm xu thế ŷ_t = f(t) (tuyến tính a + bt, bậc hai, mũ, hypebol) và ngoại suy cho các kỳ tương lai.",
       "formulas": [
-        "\\bar{x} \\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}, \\quad \\bar{x} \\pm t_{\\alpha/2, n-1}\\frac{s}{\\sqrt{n}} \\; (n < 30,\\text{ chưa biết }\\sigma)",
-        "n = \\left(\\frac{z_{\\alpha/2}\\sigma}{e}\\right)^2, \\quad n = \\frac{z_{\\alpha/2}^2 \\hat{p}\\hat{q}}{e^2}",
-        "\\hat{p} \\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}\\hat{q}}{n}} \\quad (\\hat{q} = 1 - \\hat{p})"
+        "\\delta_i = y_i - y_{i-1}, \\qquad t_i = \\frac{y_i}{y_{i-1}}, \\qquad \\bar{t} = \\sqrt[n-1]{\\frac{y_n}{y_1}}",
+        "\\hat{y}_t = a + bt \\quad (\\text{xu thế tuyến tính}), \\qquad \\hat{y}_t = a + bt + ct^2 \\quad (\\text{bậc 2})",
+        "\\hat{y}_{n+h} = y_n \\cdot \\bar{t}^h \\quad (\\text{hoặc } y_n + h\\bar{\\delta})"
       ],
-      "example": "Trong mẫu ngẫu nhiên n = 500 gia đình có TV tại Hà Nội, có 340 gia đình đăng ký HBO (p̂ = 0,68; q̂ = 0,32). Khoảng tin cậy 95% (z_{0,025} = 1,96) cho tỷ lệ thực là 0,68 ± 1,96×√(0,68×0,32/500) ≈ (0,6391; 0,7209).",
+      "example": "Doanh thu của một công ty tăng từ y₁ = 100 tỷ (năm 2021) lên y₅ = 146,41 tỷ (năm 2025). Tốc độ phát triển bình quân hàng năm là t̄ = (146,41/100)^(1/4) = 1,10 (tăng bình quân 10%/năm). Dự báo doanh thu năm 2026 là ŷ₆ = 146,41 × 1,10 ≈ 161,05 tỷ đồng.",
       "commonMistakes": [
-        "Nhầm vị trí diện tích α giữa bảng A.3 (bên trái z_α) và bảng A.4 (bên phải t_α).",
-        "Dùng z_{α/2} thay cho t_{α/2, n-1} khi chưa biết σ và n < 30.",
-        "Quên làm tròn lên số nguyên tiếp theo khi tính cỡ mẫu n."
+        "Dùng trung bình cộng thay cho trung bình nhân khi tính tốc độ phát triển bình quân t̄.",
+        "Lấy căn bậc n thay vì căn bậc (n - 1) trong công thức t̄ = (yₙ / y₁)^{1/(n-1)}.",
+        "Ngoại suy hàm xu thế quá xa tương lai khi điều kiện kinh tế - xã hội có thể thay đổi cấu trúc."
       ],
-      "graphGuide": "Khoảng tin cậy (1 - α) ứng với vùng diện tích ở giữa đường cong chuẩn hoặc Student-t; mỗi đuôi ngoài khoảng có diện tích α/2.",
-      "summary": "Chương 6 (Bài 9 & §10, trang 28–33) bao gồm ước lượng điểm, khoảng tin cậy cho trung bình, hiệu hai trung bình, tỷ lệ, hiệu hai tỷ lệ và bài toán tìm cỡ mẫu.",
+      "graphGuide": "Vẽ biểu đồ đường (Line Chart) thể hiện chuỗi giá trị thực tế y_t theo thời gian t cùng đường xu thế ŷ_t để đánh giá mức độ phù hợp và xu hướng biến động.",
+      "summary": "Chương 6 (tr. 221–249) trình bày dãy số thời gian, các chỉ tiêu phân tích biến động theo thời gian, các dạng hàm xu thế (tuyến tính, bậc 2, mũ, hypebol) và phương pháp dự báo. Giáo trình còn kèm Đề tham khảo (tr. 250–260) và Phụ lục 1–2 (tr. 261–277).",
       "reviewQuestions": [
-        "Khi không có mẫu sơ bộ p̂, công thức tìm cỡ mẫu n cho sai số ước lượng tỷ lệ nhỏ hơn e là gì?",
-        "Khi ước lượng hiệu hai trung bình mẫu nhỏ (chưa biết σ₁ = σ₂), độ lệch chuẩn chung s_p và bậc tự do ν được tính thế nào?"
+        "Phân biệt lượng tăng tuyệt đối liên hoàn và định gốc; tốc độ phát triển và tốc độ tăng?",
+        "Khi nào nên chọn hàm xu thế mũ thay cho hàm xu thế tuyến tính?"
       ],
       "materials": [
         {
           "id": "mat-6-1",
-          "title": "Giáo trình Chương 6: Ước lượng tham số (Bài 9, §10)",
+          "title": "Giáo trình Chương 6: Phân tích dãy số thời gian (tr. 221–249)",
           "type": "pdf",
-          "url": "assets/materials/chuong-6.pdf",
-          "pages": 6,
+          "url": "assets/materials/giao-trinh-ly-thuyet-xac-suat-va-thong-ke-ung-dung.pdf",
+          "pages": 29,
+          "status": "published"
+        },
+        {
+          "id": "mat-6-2",
+          "title": "Phụ lục 1 & 2 + Đề tham khảo (tr. 250–277)",
+          "type": "note",
+          "url": "Bao gồm Đề tham khảo ôn tập (tr. 250–260), Phụ lục 1: Giải tích tổ hợp (tr. 261–264) và Phụ lục 2: Các bảng giá trị tới hạn phân phối xác suất (tr. 265–277) trong file PDF giáo trình.",
+          "pages": 28,
           "status": "published"
         }
       ],
       "exercises": [
         {
           "id": "ex-6-1",
-          "question": "Kiểm tra ngẫu nhiên 12 sinh viên đánh máy từ tổng thể chuẩn chưa biết σ. Để tìm khoảng tin cậy 90% cho số chữ trung bình, ta tra giá trị tới hạn từ:",
-          "options": [
-            "Phân phối t với 11 bậc tự do",
-            "Phân phối chuẩn tắc Z",
-            "Phân phối t với 12 bậc tự do",
-            "Phân phối Chi-bình phương với 11 bậc tự do"
-          ],
+          "question": "Cho dãy số thời gian gồm 5 năm từ y₁ = 100 đến y₅ = 160. Lượng tăng tuyệt đối bình quân mỗi năm δ̄ bằng:",
+          "options": ["15", "12", "60", "32"],
           "correctIndex": 0,
-          "errorType": "Sai điều kiện áp dụng",
-          "explanation": "Chưa biết σ và cỡ mẫu nhỏ n = 12 < 30 nên phải dùng phân phối Student t với ν = n - 1 = 11 bậc tự do."
+          "errorType": "Sai công thức",
+          "explanation": "δ̄ = (yₙ - y₁)/(n - 1) = (160 - 100)/(5 - 1) = 60/4 = 15."
         },
         {
           "id": "ex-6-2",
-          "question": "Trong 500 gia đình có TV ở Hà Nội được khảo sát có 340 gia đình đăng ký HBO. Ước lượng điểm tỷ lệ gia đình đăng ký HBO là:",
-          "options": ["0,68", "0,32", "0,60", "0,34"],
+          "question": "Tốc độ phát triển bình quân t̄ của dãy số thời gian gồm n thời điểm được tính bằng:",
+          "options": [
+            "Căn bậc (n - 1) của (yₙ / y₁)",
+            "Trung bình cộng các tốc độ phát triển liên hoàn",
+            "Căn bậc n của (yₙ / y₁)",
+            "(yₙ - y₁) / (n - 1)"
+          ],
           "correctIndex": 0,
-          "errorType": "Sai phép tính",
-          "explanation": "p̂ = x / n = 340 / 500 = 0,68."
+          "errorType": "Sai công thức",
+          "explanation": "Vì có (n - 1) khoảng thời gian nên t̄ = (yₙ / y₁)^{1/(n-1)}."
         },
         {
           "id": "ex-6-3",
-          "question": "Nếu không có mẫu sơ bộ p̂, cỡ mẫu cần lấy để sai số ước lượng tỷ lệ p nhỏ hơn e với độ tin cậy (1 - α)100% là:",
-          "options": [
-            "n = z²_(α/2) / (4e²)",
-            "n = z_(α/2) / (2e)",
-            "n = z²_(α/2) / e²",
-            "n = z²_(α/2) / (2e²)"
-          ],
-          "correctIndex": 0,
-          "errorType": "Sai công thức",
-          "explanation": "Khi chưa có mẫu sơ bộ, dùng cận trên p̂q̂ ≤ 1/4 ta được công thức n = z²_(α/2) / (4e²)."
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "code": "CH07",
-      "title": "Kiểm định giả thuyết",
-      "shortTitle": "Kiểm định giả thuyết",
-      "objectives": [
-        "Đặt giả thuyết H₀, đối thuyết H₁ (hai phía, một phía) và phân biệt sai lầm loại I (α), sai lầm loại II (β).",
-        "Thực hiện 5 bước kiểm định giả thuyết về một trung bình μ (biết σ, mẫu lớn, mẫu nhỏ).",
-        "Áp dụng kiểm định hiệu hai trung bình (μ₁ - μ₂), kiểm định một tỷ lệ p và hiệu hai tỷ lệ (p₁ - p₂)."
-      ],
-      "theory": "Kiểm định giả thuyết sử dụng dữ liệu mẫu để quyết định bác bỏ hay chấp nhận (chưa đủ bằng chứng bác bỏ) giả thuyết H₀. Bác bỏ H₀ khi H₀ đúng là sai lầm loại I (mức ý nghĩa α); chấp nhận H₀ khi H₀ sai là sai lầm loại II. Quy trình 5 bước gồm: đặt H₀/H₁, tính chỉ tiêu kiểm định (Z hoặc t), tìm miền bác bỏ theo α, đối chiếu miền bác bỏ và kết luận.",
-      "formulas": [
-        "Z = \\frac{\\bar{X} - \\mu_0}{\\sigma / \\sqrt{n}}, \\quad t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}} \\; (\\nu = n - 1)",
-        "t = \\frac{\\bar{x}_1 - \\bar{x}_2 - d_0}{s_p\\sqrt{\\frac{1}{n_1} + \\frac{1}{n_2}}}, \\quad \\nu = n_1 + n_2 - 2",
-        "z = \\frac{x - np_0}{\\sqrt{np_0 q_0}}, \\quad z = \\frac{\\hat{p}_1 - \\hat{p}_2}{\\sqrt{\\hat{p}\\hat{q}(\\frac{1}{n_1} + \\frac{1}{n_2})}}"
-      ],
-      "example": "Nhà sản xuất tuyên bố dây câu cá chịu được trung bình 8 kg (σ = 0,5 kg). Mẫu n = 50 dây cho x̄ = 7,8 kg. Kiểm định H₀: μ = 8 với α = 0,01 (hai phía: D = (-∞; -2,576) ∪ (2,576; +∞)). Chỉ tiêu Z = (7,8 - 8)/(0,5/√50) ≈ -2,828 rơi vào D ⇒ Bác bỏ H₀.",
-      "commonMistakes": [
-        "Nhầm sai lầm loại I (bác bỏ H₀ đúng) với sai lầm loại II (chấp nhận H₀ sai).",
-        "Dùng sai miền bác bỏ giữa kiểm định hai phía (±z_{α/2}) và một phía (+z_α hoặc -z_α).",
-        "Nhầm lẫn diễn đạt khi kiểm định hiệu hai trung bình: 'lớn hơn là a' (μ₁ - μ₂ = a) và 'lớn hơn trên a' (μ₁ - μ₂ > a)."
-      ],
-      "graphGuide": "Quan sát miền bác bỏ D ở hai đuôi hoặc một đuôi của đường cong chuẩn/t để kiểm tra xem giá trị chỉ tiêu có rơi vào D hay không.",
-      "summary": "Chương 7 (hai phần Bài 11, trang 34–40) trình bày khái niệm kiểm định, sai lầm loại I/II, quy trình 5 bước và các bài toán kiểm định trung bình, hiệu hai trung bình, một tỷ lệ và hiệu hai tỷ lệ.",
-      "reviewQuestions": [
-        "Trình bày 5 bước giải bài toán kiểm định giả thuyết thống kê?",
-        "Phân biệt miền bác bỏ D cho kiểm định hai phía và một phía phải/trái."
-      ],
-      "materials": [
-        {
-          "id": "mat-7-1",
-          "title": "Giáo trình Chương 7: Kiểm định giả thuyết (Bài 11)",
-          "type": "pdf",
-          "url": "assets/materials/chuong-7.pdf",
-          "pages": 7,
-          "status": "published"
-        }
-      ],
-      "exercises": [
-        {
-          "id": "ex-7-1",
-          "question": "Trong kiểm định giả thuyết thống kê, việc bác bỏ giả thuyết H₀ trong khi thực tế H₀ đúng được gọi là:",
-          "options": [
-            "Sai lầm loại I (mức ý nghĩa α)",
-            "Sai lầm loại II",
-            "Quyết định đúng",
-            "Miền bác bỏ"
-          ],
-          "correctIndex": 0,
-          "errorType": "Sai điều kiện áp dụng",
-          "explanation": "Bác bỏ giả thuyết đúng H₀ là sai lầm loại I; xác suất mắc sai lầm loại I được ký hiệu là mức ý nghĩa α."
-        },
-        {
-          "id": "ex-7-2",
-          "question": "Khi kiểm định H₀: μ = μ₀ với đối thuyết H₁: μ < μ₀ (biết σ) ở mức ý nghĩa α, miền bác bỏ H₀ là:",
-          "options": [
-            "D = (-∞; -z_α)",
-            "D = (z_α; +∞)",
-            "D = (-∞; -z_{α/2}) ∪ (z_{α/2}; +∞)",
-            "D = (-z_α; z_α)"
-          ],
-          "correctIndex": 0,
-          "errorType": "Sai công thức",
-          "explanation": "Kiểm định một phía trái H₁: μ < μ₀ có miền bác bỏ là D = (-∞; -z_α)."
-        },
-        {
-          "id": "ex-7-3",
-          "question": "Thuốc an thần cũ có tác dụng 60% người dùng. Thử nghiệm thuốc mới trên 100 người thấy 70 người có tác dụng. Chỉ tiêu kiểm định z cho H₀: p = 0,60 xấp xỉ:",
-          "options": ["2,04", "1,00", "2,50", "1,67"],
+          "question": "Hàm xu thế tuyến tính ŷ_t = 20 + 3,5t (t = 1, 2, ..., 6) cho dự báo ở kỳ t = 7 bằng:",
+          "options": ["44,5", "41,0", "23,5", "27,0"],
           "correctIndex": 0,
           "errorType": "Sai phép tính",
-          "explanation": "z = (x - np₀)/√(np₀q₀) = (70 - 60)/√(100×0,6×0,4) = 10/√24 ≈ 2,041."
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "code": "CH08",
-      "title": "Hồi quy tuyến tính đơn",
-      "shortTitle": "Hồi quy tuyến tính đơn",
-      "objectives": [
-        "Thiết lập mô hình hồi quy tuyến tính đơn Y_i = α + βx_i + E_i và tìm đường hồi quy thực nghiệm ŷ = a + bx bằng bình phương tối thiểu.",
-        "Tính S_xx, S_yy, S_xy, ước lượng không chệch s² và tuyến tính hóa một số đường hồi quy phi tuyến.",
-        "Xây dựng khoảng tin cậy, kiểm định hệ số α, β, khoảng tin cậy trung bình có điều kiện μ_{Y|x₀} và khoảng dự đoán y₀."
-      ],
-      "theory": "Mô hình hồi quy tuyến tính đơn giả thiết kỳ vọng có điều kiện μ_{Y|x} = α + βx. Đường hồi quy ước lượng ŷ = a + bx thu được từ phương pháp bình phương tối thiểu với b = S_xy / S_xx và a = ȳ - bx̄; phần dư e_i = y_i - ŷ_i. Ước lượng không chệch của σ² là s² = (S_yy - b·S_xy)/(n - 2). Các khoảng tin cậy và kiểm định cho α, β, μ_{Y|x₀}, y₀ đều sử dụng phân phối t với n - 2 bậc tự do.",
-      "formulas": [
-        "\\hat{y} = a + bx, \\quad b = \\frac{S_{xy}}{S_{xx}}, \\quad a = \\bar{y} - b\\bar{x}",
-        "s^2 = \\frac{\\sum_{i=1}^n (y_i - \\hat{y}_i)^2}{n - 2} = \\frac{S_{yy} - b S_{xy}}{n - 2}",
-        "b \\pm t_{\\alpha/2, n-2}\\frac{s}{\\sqrt{S_{xx}}}, \\quad \\hat{y}_0 \\pm t_{\\alpha/2, n-2}\\,s\\sqrt{1 + \\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{S_{xx}}}"
-      ],
-      "example": "Trong thí nghiệm đo lượng đường chuyển hóa y theo nhiệt độ x (n = 11 giá trị từ 1,0 đến 2,0), ta tính các tổng Σx_i, Σy_i, Σx_i², Σy_i², Σx_i y_i để suy ra S_xx, S_xy, viết đường hồi quy thực nghiệm ŷ = a + bx và dự đoán lượng đường tại nhiệt độ x = 1,75.",
-      "commonMistakes": [
-        "Dùng nhầm bậc tự do n - 1 thay vì n - 2 trong khoảng tin cậy/kiểm định hệ số hồi quy.",
-        "Nhầm khoảng tin cậy cho trung bình có điều kiện μ_{Y|x₀} với khoảng dự đoán cho giá trị đơn y₀ (thiếu số hạng 1 dưới căn).",
-        "Nhầm ký hiệu hệ số chặn α của đường hồi quy với mức ý nghĩa α."
-      ],
-      "graphGuide": "Trên đồ thị phân tán, đường hồi quy ŷ = a + bx đi qua điểm (x̄, ȳ) và tối thiểu hóa tổng bình phương các phần dư e_i = y_i - ŷ_i.",
-      "summary": "Chương 8 (Bài 12–13, trang 41–47) trình bày hồi quy tuyến tính đơn, phương pháp bình phương tối thiểu, tuyến tính hóa đường phi tuyến, khoảng tin cậy/kiểm định α, β và khoảng dự đoán y₀.",
-      "reviewQuestions": [
-        "Phân biệt phần dư thực nghiệm e_i và sai số mô hình ε_i?",
-        "Tại sao khoảng dự đoán cho y₀ luôn rộng hơn khoảng tin cậy cho μ_{Y|x₀}?"
-      ],
-      "materials": [
-        {
-          "id": "mat-8-1",
-          "title": "Giáo trình Chương 8: Hồi quy tuyến tính đơn (Bài 12–13)",
-          "type": "pdf",
-          "url": "assets/materials/chuong-8.pdf",
-          "pages": 7,
-          "status": "published"
-        }
-      ],
-      "exercises": [
-        {
-          "id": "ex-8-1",
-          "question": "Trong phương pháp bình phương tối thiểu cho đường hồi quy ŷ = a + bx, công thức ước lượng b và a là:",
-          "options": [
-            "b = S_xy / S_xx và a = ȳ - bx̄",
-            "b = S_xx / S_xy và a = ȳ + bx̄",
-            "b = S_xy / S_yy và a = x̄ - bȳ",
-            "b = S_yy / S_xx và a = ȳ - bx̄"
-          ],
-          "correctIndex": 0,
-          "errorType": "Sai công thức",
-          "explanation": "Theo phương pháp bình phương tối thiểu: b = S_xy / S_xx và a = ȳ - bx̄."
-        },
-        {
-          "id": "ex-8-2",
-          "question": "Khi xây dựng khoảng tin cậy cho hệ số góc β và điểm chặn α trong hồi quy tuyến tính đơn mẫu cỡ n, phân phối Student t có số bậc tự do là:",
-          "options": ["n - 2", "n - 1", "n", "n + 2"],
-          "correctIndex": 0,
-          "errorType": "Sai điều kiện áp dụng",
-          "explanation": "Do ước lượng 2 tham số α và β từ dữ liệu nên bậc tự do của t và s² là n - 2."
-        },
-        {
-          "id": "ex-8-3",
-          "question": "So với khoảng tin cậy của kỳ vọng có điều kiện μ_{Y|x₀}, khoảng dự đoán cho giá trị đơn y₀ tại x₀ khác biệt như thế nào?",
-          "options": [
-            "Có thêm số hạng 1 dưới dấu căn nên khoảng dự đoán rộng hơn",
-            "Dùng bảng Z thay cho Student t",
-            "Có hệ số nhỏ hơn nên hẹp hơn",
-            "Không phụ thuộc vào S_xx"
-          ],
-          "correctIndex": 0,
-          "errorType": "Sai suy luận",
-          "explanation": "Khoảng dự đoán có √(1 + 1/n + (x₀ - x̄)²/S_xx), tính thêm độ biến thiên của sai số đơn lẻ nên luôn rộng hơn."
+          "explanation": "Thay t = 7 vào mô hình: ŷ₇ = 20 + 3,5 × 7 = 20 + 24,5 = 44,5."
         }
       ]
     }
@@ -836,14 +713,12 @@
     }
   ],
   "flashcards": [
-    { "id": "fc-1", "chapterId": 1, "topic": "Chương 1: Xác suất & Định lý", "front": "Phân biệt biến cố xung khắc và biến cố độc lập?", "back": "Xung khắc: A ∩ B = ∅ (P(A+B)=P(A)+P(B)). Độc lập: P(AB) = P(A)·P(B)." },
-    { "id": "fc-2", "chapterId": 2, "topic": "Chương 2: BNN 1D & 2D", "front": "Điều kiện để hai biến ngẫu nhiên X, Y độc lập thống kê?", "back": "f(x, y) = g(x)·h(y) với mọi (x, y) trong miền giá trị." },
-    { "id": "fc-3", "chapterId": 3, "topic": "Chương 3: Số đặc trưng BNN", "front": "Công thức phương sai σ²(aX + b) và hệ số tương quan ρ_XY?", "back": "σ²(aX + b) = a²σ²(X); ρ_XY = σ_XY / (σ_X·σ_Y) ∈ [-1, 1]." },
-    { "id": "fc-4", "chapterId": 4, "topic": "Chương 4: Phân phối thông dụng", "front": "Kỳ vọng và phương sai của phân phối Nhị thức B(n, p)?", "back": "μ = n·p và σ² = n·p·q với q = 1 - p." },
-    { "id": "fc-5", "chapterId": 5, "topic": "Chương 5: Mẫu & Thống kê mẫu", "front": "Phân biệt độ lệch chuẩn mẫu s và sai số chuẩn của X̄?", "back": "s đo độ phân tán trong mẫu; sai số chuẩn σ/√n (hoặc s/√n) đo độ biến động của X̄." },
-    { "id": "fc-6", "chapterId": 6, "topic": "Chương 6: Ước lượng tham số", "front": "Khoảng tin cậy cho μ khi chưa biết σ và n < 30?", "back": "x̄ ± t_(α/2, n-1) · (s / √n)" },
-    { "id": "fc-7", "chapterId": 7, "topic": "Chương 7: Kiểm định giả thuyết", "front": "Sai lầm loại I và sai lầm loại II là gì?", "back": "Loại I: Bác bỏ H₀ khi H₀ đúng (α). Loại II: Chấp nhận H₀ khi H₀ sai (β)." },
-    { "id": "fc-8", "chapterId": 8, "topic": "Chương 8: Hồi quy tuyến tính đơn", "front": "Hệ số góc b và bậc tự do trong hồi quy tuyến tính đơn?", "back": "b = S_xy / S_xx, a = ȳ - bx̄; dùng phân phối Student t với n - 2 bậc tự do." }
+    { "id": "fc-1", "chapterId": 1, "topic": "Chương 1: Biến cố & Xác suất", "front": "Phân biệt công thức xác suất đầy đủ và công thức Bayes?", "back": "Đầy đủ: P(A) = Σ P(Hᵢ)P(A|Hᵢ) (tính xác suất A). Bayes: P(Hₖ|A) = P(Hₖ)P(A|Hₖ) / P(A) (cập nhật xác suất nguyên nhân Hₖ khi đã biết A)." },
+    { "id": "fc-2", "chapterId": 2, "topic": "Chương 2: ĐLNN & Phân phối", "front": "Kỳ vọng và phương sai của phân phối Nhị thức B(n; p) và Chuẩn N(μ, σ²)?", "back": "B(n; p): E(X) = np, V(X) = np(1-p). N(μ, σ²): Z = (X - μ)/σ ~ N(0, 1)." },
+    { "id": "fc-3", "chapterId": 3, "topic": "Chương 3: Mẫu & Ước lượng", "front": "Khoảng tin cậy cho trung bình μ khi chưa biết σ?", "back": "x̄ ± t_{α/2}(n-1) · (s / √n), sử dụng phân phối Student với (n - 1) bậc tự do." },
+    { "id": "fc-4", "chapterId": 4, "topic": "Chương 4: Kiểm định giả thuyết", "front": "Sai lầm loại I, sai lầm loại II và quy tắc p-value?", "back": "Loại I: Bác bỏ H₀ khi H₀ đúng (α). Loại II: Chấp nhận H₀ khi H₀ sai (β). Bác bỏ H₀ nếu p-value ≤ α." },
+    { "id": "fc-5", "chapterId": 5, "topic": "Chương 5: Phân tích phương sai", "front": "Thống kê F trong ANOVA một yếu tố (k nhóm, N quan sát)?", "back": "F = MSB / MSW ~ F(k - 1, N - k), với MSB = SSB/(k-1) và MSW = SSW/(N-k)." },
+    { "id": "fc-6", "chapterId": 6, "topic": "Chương 6: Dãy số thời gian", "front": "Công thức tốc độ phát triển bình quân t̄ của dãy số thời gian?", "back": "t̄ = (yₙ / y₁)^{1/(n-1)} (trung bình nhân của các tốc độ phát triển liên hoàn)." }
   ],
   "quizzes": [
     {
@@ -858,42 +733,15 @@
     {
       "id": "q-2",
       "chapterId": 2,
-      "question": "Cho BNN rời rạc X có F(x) là hàm phân phối tích lũy. Xác suất P(a < X ≤ b) bằng:",
-      "options": ["F(b) - F(a)", "F(b) + F(a)", "F(a) - F(b)", "f(b) - f(a)"],
+      "question": "Nếu ĐLNN X có phương sai V(X) = 3 thì phương sai của Y = 2X - 5 bằng:",
+      "options": ["12", "6", "1", "7"],
       "correctIndex": 0,
       "errorType": "Sai công thức",
-      "explanation": "Theo hệ quả hàm tích lũy: P(a < X ≤ b) = P(X ≤ b) - P(X ≤ a) = F(b) - F(a)."
+      "explanation": "V(aX + b) = a²V(X) = 2² × 3 = 12."
     },
     {
       "id": "q-3",
       "chapterId": 3,
-      "question": "Nếu σ²(X) = 3 thì phương sai của Y = 2X - 5 bằng:",
-      "options": ["12", "6", "1", "7"],
-      "correctIndex": 0,
-      "errorType": "Sai công thức",
-      "explanation": "σ²(aX + b) = a²σ²(X) = 2² × 3 = 12."
-    },
-    {
-      "id": "q-4",
-      "chapterId": 4,
-      "question": "Nếu Z ~ N(0, 1), giá trị P(Z < 0) bằng:",
-      "options": ["0,5", "0,68", "0,95", "0"],
-      "correctIndex": 0,
-      "errorType": "Sai đọc biểu đồ",
-      "explanation": "Đường cong chuẩn tiêu chuẩn đối xứng qua 0 nên diện tích bên trái 0 bằng 0,5."
-    },
-    {
-      "id": "q-5",
-      "chapterId": 5,
-      "question": "Khi kích thước mẫu n tăng gấp 4 lần, sai số chuẩn σ/√n của trung bình mẫu X̄ sẽ:",
-      "options": ["Giảm đi 2 lần", "Giảm đi 4 lần", "Tăng lên 2 lần", "Không thay đổi"],
-      "correctIndex": 0,
-      "errorType": "Sai phép tính",
-      "explanation": "Vì mẫu số là √n nên √(4n) = 2√n, tức sai số chuẩn giảm đi một nửa."
-    },
-    {
-      "id": "q-6",
-      "chapterId": 6,
       "question": "Giữ nguyên mẫu và độ lệch chuẩn, nếu tăng độ tin cậy từ 90% lên 99% thì khoảng tin cậy sẽ:",
       "options": ["Rộng hơn", "Hẹp hơn", "Không đổi", "Bằng 0"],
       "correctIndex": 0,
@@ -901,8 +749,8 @@
       "explanation": "Độ tin cậy cao hơn đòi hỏi giá trị tới hạn z_{α/2} hoặc t_{α/2} lớn hơn, làm độ rộng khoảng tăng."
     },
     {
-      "id": "q-7",
-      "chapterId": 7,
+      "id": "q-4",
+      "chapterId": 4,
       "question": "Sai lầm loại I (Type I Error) xảy ra khi:",
       "options": [
         "Bác bỏ H₀ trong khi H₀ đúng",
@@ -915,19 +763,28 @@
       "explanation": "Bác bỏ giả thuyết đúng H₀ là sai lầm loại I với xác suất α."
     },
     {
-      "id": "q-8",
-      "chapterId": 8,
-      "question": "Trong đường hồi quy tuyến tính đơn ŷ = a + bx, ước lượng không chệch của phương sai sai số σ² có mẫu số là:",
-      "options": ["n - 2", "n - 1", "n", "n - 3"],
+      "id": "q-5",
+      "chapterId": 5,
+      "question": "Trong bảng ANOVA một yếu tố với k = 3 nhóm và N = 30 quan sát, bậc tự do của phân phối Fisher F là:",
+      "options": ["(2, 27)", "(3, 27)", "(2, 30)", "(3, 29)"],
       "correctIndex": 0,
       "errorType": "Sai công thức",
-      "explanation": "s² = Σ(y_i - ŷ_i)² / (n - 2) = (S_yy - b·S_xy)/(n - 2) do đã ước lượng 2 tham số a và b."
+      "explanation": "df₁ = k - 1 = 2 và df₂ = N - k = 30 - 3 = 27."
+    },
+    {
+      "id": "q-6",
+      "chapterId": 6,
+      "question": "Dãy số thời gian gồm 4 năm có y₁ = 100 và y₄ = 133,1. Tốc độ phát triển bình quân mỗi năm t̄ bằng:",
+      "options": ["1,10 (110%)", "1,08 (108%)", "1,331 (133,1%)", "1,11 (111%)"],
+      "correctIndex": 0,
+      "errorType": "Sai phép tính",
+      "explanation": "t̄ = (133,1 / 100)^{1/(4-1)} = (1,331)^{1/3} = 1,10."
     }
   ],
   "demoStudentProgress": {
     "sv-01": {
-      "unlockedChapter": 8,
-      "completedChapters": [1, 2, 3, 4, 5, 6, 7],
+      "unlockedChapter": 6,
+      "completedChapters": [1, 2, 3, 4, 5],
       "completedExercises": ["ex-1-1","ex-1-2","ex-1-3","ex-2-1","ex-2-2","ex-2-3","ex-3-1","ex-3-2","ex-3-3","ex-4-1","ex-4-2","ex-4-3","ex-5-1","ex-5-2","ex-5-3","ex-6-1","ex-6-2","ex-6-3","ex-7-1","ex-7-2","ex-7-3","ex-8-1"],
       "recentLessons": [8, 7, 6, 5],
       "daysAgo": 0,
@@ -943,9 +800,7 @@
         "3": { "viewedPages": [1,2,3,4,5,6], "totalPages": 6, "readingSeconds": 760, "daysAgo": 10, "quizScore": 10.0, "completedExercises": ["ex-3-1","ex-3-2","ex-3-3"], "completed": true },
         "4": { "viewedPages": [1,2,3,4], "totalPages": 4, "readingSeconds": 640, "daysAgo": 7, "quizScore": 6.7, "completedExercises": ["ex-4-1","ex-4-3"], "completed": true },
         "5": { "viewedPages": [1,2,3,4], "totalPages": 4, "readingSeconds": 580, "daysAgo": 5, "quizScore": 10.0, "completedExercises": ["ex-5-1","ex-5-2","ex-5-3"], "completed": true },
-        "6": { "viewedPages": [1,2,3,4,5,6], "totalPages": 6, "readingSeconds": 820, "daysAgo": 3, "quizScore": 10.0, "completedExercises": ["ex-6-1","ex-6-2","ex-6-3"], "completed": true },
-        "7": { "viewedPages": [1,2,3,4,5,6], "totalPages": 7, "readingSeconds": 710, "daysAgo": 1, "quizScore": 6.7, "completedExercises": ["ex-7-1","ex-7-2"], "completed": true },
-        "8": { "viewedPages": [1,2,3,4], "totalPages": 7, "readingSeconds": 430, "daysAgo": 0, "quizScore": 3.3, "completedExercises": ["ex-8-1"], "completed": false }
+        "6": { "viewedPages": [1,2,3,4,5,6], "totalPages": 6, "readingSeconds": 820, "daysAgo": 3, "quizScore": 10.0, "completedExercises": ["ex-6-1","ex-6-2","ex-6-3"], "completed": true }
       }
     },
     "sv-02": {
@@ -966,14 +821,12 @@
         "3": { "viewedPages": [1,2,3,4], "totalPages": 6, "readingSeconds": 480, "daysAgo": 8, "quizScore": 6.7, "completedExercises": ["ex-3-1","ex-3-3"], "completed": true },
         "4": { "viewedPages": [1,2,3], "totalPages": 4, "readingSeconds": 410, "daysAgo": 5, "quizScore": 6.7, "completedExercises": ["ex-4-1","ex-4-2"], "completed": true },
         "5": { "viewedPages": [1,2], "totalPages": 4, "readingSeconds": 260, "daysAgo": 3, "quizScore": 3.3, "completedExercises": ["ex-5-1"], "completed": false },
-        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "7": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "8": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
+        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
       }
     },
     "sv-03": {
-      "unlockedChapter": 8,
-      "completedChapters": [1, 2, 3, 4, 5, 6, 7, 8],
+      "unlockedChapter": 6,
+      "completedChapters": [1, 2, 3, 4, 5, 6],
       "completedExercises": ["ex-1-1","ex-1-2","ex-1-3","ex-2-1","ex-2-2","ex-2-3","ex-3-1","ex-3-2","ex-3-3","ex-4-1","ex-4-2","ex-4-3","ex-5-1","ex-5-2","ex-5-3","ex-6-1","ex-6-2","ex-6-3","ex-7-1","ex-7-2","ex-7-3","ex-8-1","ex-8-2","ex-8-3"],
       "recentLessons": [8, 7, 6, 4],
       "daysAgo": 0,
@@ -987,13 +840,11 @@
         "3": { "viewedPages": [1,2,3,4,5,6], "totalPages": 6, "readingSeconds": 810, "daysAgo": 9, "quizScore": 10.0, "completedExercises": ["ex-3-1","ex-3-2","ex-3-3"], "completed": true },
         "4": { "viewedPages": [1,2,3,4], "totalPages": 4, "readingSeconds": 650, "daysAgo": 7, "quizScore": 10.0, "completedExercises": ["ex-4-1","ex-4-2","ex-4-3"], "completed": true },
         "5": { "viewedPages": [1,2,3,4], "totalPages": 4, "readingSeconds": 620, "daysAgo": 5, "quizScore": 10.0, "completedExercises": ["ex-5-1","ex-5-2","ex-5-3"], "completed": true },
-        "6": { "viewedPages": [1,2,3,4,5,6], "totalPages": 6, "readingSeconds": 860, "daysAgo": 3, "quizScore": 10.0, "completedExercises": ["ex-6-1","ex-6-2","ex-6-3"], "completed": true },
-        "7": { "viewedPages": [1,2,3,4,5,6,7], "totalPages": 7, "readingSeconds": 940, "daysAgo": 1, "quizScore": 10.0, "completedExercises": ["ex-7-1","ex-7-2","ex-7-3"], "completed": true },
-        "8": { "viewedPages": [1,2,3,4,5,6], "totalPages": 7, "readingSeconds": 790, "daysAgo": 0, "quizScore": 10.0, "completedExercises": ["ex-8-1","ex-8-2","ex-8-3"], "completed": true }
+        "6": { "viewedPages": [1,2,3,4,5,6], "totalPages": 6, "readingSeconds": 860, "daysAgo": 3, "quizScore": 10.0, "completedExercises": ["ex-6-1","ex-6-2","ex-6-3"], "completed": true }
       }
     },
     "sv-04": {
-      "unlockedChapter": 7,
+      "unlockedChapter": 6,
       "completedChapters": [1, 2, 3, 4, 5, 6],
       "completedExercises": ["ex-1-1","ex-1-2","ex-1-3","ex-2-1","ex-2-2","ex-3-1","ex-3-2","ex-4-1","ex-4-3","ex-5-1","ex-5-2","ex-6-1","ex-6-2","ex-6-3"],
       "recentLessons": [7, 6, 5, 4],
@@ -1002,7 +853,7 @@
       "detectivePoints": 220,
       "attendanceCheckedToday": true,
       "errorRecords": [
-        { "id": "err-sv04-1", "chapterId": 7, "topic": "Kiểm định giả thuyết", "type": "Sai điều kiện áp dụng", "detail": "Nhầm miền bác bỏ hai phía và một phía phải", "timestamp": "2026-12-03 16:40" }
+        { "id": "err-sv04-1", "chapterId": 4, "topic": "Kiểm định giả thuyết", "type": "Sai điều kiện áp dụng", "detail": "Nhầm miền bác bỏ hai phía và một phía phải", "timestamp": "2026-12-03 16:40" }
       ],
       "chapterProgress": {
         "1": { "viewedPages": [1,2,3,4,5,6,7], "totalPages": 7, "readingSeconds": 760, "daysAgo": 14, "quizScore": 10.0, "completedExercises": ["ex-1-1","ex-1-2","ex-1-3"], "completed": true },
@@ -1010,9 +861,7 @@
         "3": { "viewedPages": [1,2,3,4,5], "totalPages": 6, "readingSeconds": 640, "daysAgo": 9, "quizScore": 6.7, "completedExercises": ["ex-3-1","ex-3-2"], "completed": true },
         "4": { "viewedPages": [1,2,3,4], "totalPages": 4, "readingSeconds": 560, "daysAgo": 6, "quizScore": 6.7, "completedExercises": ["ex-4-1","ex-4-3"], "completed": true },
         "5": { "viewedPages": [1,2,3,4], "totalPages": 4, "readingSeconds": 540, "daysAgo": 4, "quizScore": 6.7, "completedExercises": ["ex-5-1","ex-5-2"], "completed": true },
-        "6": { "viewedPages": [1,2,3,4,5,6], "totalPages": 6, "readingSeconds": 790, "daysAgo": 2, "quizScore": 10.0, "completedExercises": ["ex-6-1","ex-6-2","ex-6-3"], "completed": true },
-        "7": { "viewedPages": [1,2,3,4], "totalPages": 7, "readingSeconds": 420, "daysAgo": 1, "quizScore": 3.3, "completedExercises": [], "completed": false },
-        "8": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
+        "6": { "viewedPages": [1,2,3,4,5,6], "totalPages": 6, "readingSeconds": 790, "daysAgo": 2, "quizScore": 10.0, "completedExercises": ["ex-6-1","ex-6-2","ex-6-3"], "completed": true }
       }
     },
     "sv-05": {
@@ -1033,9 +882,7 @@
         "3": { "viewedPages": [1,2,3,4,5], "totalPages": 6, "readingSeconds": 510, "daysAgo": 7, "quizScore": 6.7, "completedExercises": ["ex-3-1","ex-3-2"], "completed": true },
         "4": { "viewedPages": [1,2,3], "totalPages": 4, "readingSeconds": 420, "daysAgo": 4, "quizScore": 6.7, "completedExercises": ["ex-4-1","ex-4-2"], "completed": true },
         "5": { "viewedPages": [1,2,3], "totalPages": 4, "readingSeconds": 350, "daysAgo": 2, "quizScore": 5.0, "completedExercises": [], "completed": false },
-        "6": { "viewedPages": [1], "totalPages": 6, "readingSeconds": 90, "daysAgo": 2, "quizScore": null, "completedExercises": [], "completed": false },
-        "7": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "8": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
+        "6": { "viewedPages": [1], "totalPages": 6, "readingSeconds": 90, "daysAgo": 2, "quizScore": null, "completedExercises": [], "completed": false }
       }
     },
     "sv-06": {
@@ -1057,9 +904,7 @@
         "3": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
         "4": { "viewedPages": [], "totalPages": 4, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
         "5": { "viewedPages": [], "totalPages": 4, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "7": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "8": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
+        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
       }
     },
     "sv-07": {
@@ -1080,14 +925,12 @@
         "3": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
         "4": { "viewedPages": [], "totalPages": 4, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
         "5": { "viewedPages": [], "totalPages": 4, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "7": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "8": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
+        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
       }
     },
     "sv-08": {
-      "unlockedChapter": 8,
-      "completedChapters": [1, 2, 3, 4, 5, 6, 7],
+      "unlockedChapter": 6,
+      "completedChapters": [1, 2, 3, 4, 5],
       "completedExercises": ["ex-1-1","ex-1-2","ex-1-3","ex-2-1","ex-2-2","ex-3-1","ex-3-2","ex-3-3","ex-4-1","ex-4-2","ex-5-1","ex-5-2","ex-5-3","ex-6-1","ex-6-2","ex-7-1","ex-7-2","ex-7-3","ex-8-1"],
       "recentLessons": [8, 7, 6, 5],
       "daysAgo": 1,
@@ -1101,9 +944,7 @@
         "3": { "viewedPages": [1,2,3,4,5,6], "totalPages": 6, "readingSeconds": 710, "daysAgo": 10, "quizScore": 10.0, "completedExercises": ["ex-3-1","ex-3-2","ex-3-3"], "completed": true },
         "4": { "viewedPages": [1,2,3,4], "totalPages": 4, "readingSeconds": 620, "daysAgo": 8, "quizScore": 6.7, "completedExercises": ["ex-4-1","ex-4-2"], "completed": true },
         "5": { "viewedPages": [1,2,3,4], "totalPages": 4, "readingSeconds": 590, "daysAgo": 6, "quizScore": 10.0, "completedExercises": ["ex-5-1","ex-5-2","ex-5-3"], "completed": true },
-        "6": { "viewedPages": [1,2,3,4,5], "totalPages": 6, "readingSeconds": 680, "daysAgo": 4, "quizScore": 6.7, "completedExercises": ["ex-6-1","ex-6-2"], "completed": true },
-        "7": { "viewedPages": [1,2,3,4,5,6], "totalPages": 7, "readingSeconds": 730, "daysAgo": 2, "quizScore": 10.0, "completedExercises": ["ex-7-1","ex-7-2","ex-7-3"], "completed": true },
-        "8": { "viewedPages": [1,2,3], "totalPages": 7, "readingSeconds": 360, "daysAgo": 1, "quizScore": 3.3, "completedExercises": ["ex-8-1"], "completed": false }
+        "6": { "viewedPages": [1,2,3,4,5], "totalPages": 6, "readingSeconds": 680, "daysAgo": 4, "quizScore": 6.7, "completedExercises": ["ex-6-1","ex-6-2"], "completed": true }
       }
     },
     "sv-09": {
@@ -1124,9 +965,7 @@
         "3": { "viewedPages": [1,2,3,4], "totalPages": 6, "readingSeconds": 430, "daysAgo": 6, "quizScore": 6.7, "completedExercises": ["ex-3-1","ex-3-3"], "completed": true },
         "4": { "viewedPages": [1,2], "totalPages": 4, "readingSeconds": 290, "daysAgo": 4, "quizScore": 3.3, "completedExercises": [], "completed": false },
         "5": { "viewedPages": [], "totalPages": 4, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "7": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "8": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
+        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
       }
     },
     "sv-10": {
@@ -1147,9 +986,7 @@
         "3": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
         "4": { "viewedPages": [], "totalPages": 4, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
         "5": { "viewedPages": [], "totalPages": 4, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "7": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "8": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
+        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
       }
     },
     "sv-11": {
@@ -1170,9 +1007,7 @@
         "3": { "viewedPages": [1,2], "totalPages": 6, "readingSeconds": 180, "daysAgo": 12, "quizScore": 3.3, "completedExercises": [], "completed": false },
         "4": { "viewedPages": [], "totalPages": 4, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
         "5": { "viewedPages": [], "totalPages": 4, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "7": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "8": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
+        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
       }
     },
     "sv-12": {
@@ -1191,9 +1026,7 @@
         "3": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
         "4": { "viewedPages": [], "totalPages": 4, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
         "5": { "viewedPages": [], "totalPages": 4, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "7": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false },
-        "8": { "viewedPages": [], "totalPages": 7, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
+        "6": { "viewedPages": [], "totalPages": 6, "readingSeconds": 0, "daysAgo": null, "quizScore": null, "completedExercises": [], "completed": false }
       }
     }
   },
@@ -1298,7 +1131,7 @@
     { "id": "exa-2", "studentId": "sv-02", "studentName": "Trần Quốc Bảo", "exam": "Kiểm tra giữa kỳ", "tabSwitches": 4, "durationMin": 6, "score": 6.8, "signal": "review_fast_submit" }
   ],
   "auditLogs": [
-    { "id": "log-1", "time": "2026-12-01 09:10", "actor": "GV001 (Nguyễn Quang Huy)", "action": "Cập nhật giáo trình 8 chương theo tài liệu XSTK chính thức" },
+    { "id": "log-1", "time": "2026-12-01 09:10", "actor": "GV001 (Nguyễn Quang Huy)", "action": "Cập nhật giáo trình 6 chương theo tài liệu Lý thuyết Xác suất & Thống kê ứng dụng (GT-15-21)" },
     { "id": "log-2", "time": "2026-12-01 10:25", "actor": "statlens-admin-demo", "action": "Xem báo cáo tín hiệu điểm danh buổi 8 (cần xem xét thủ công)" },
     { "id": "log-3", "time": "2026-12-01 14:05", "actor": "23110123 (Hoàng Thanh Phú)", "action": "Hoàn thành nhiệm vụ Statistical Detective #1" }
   ],

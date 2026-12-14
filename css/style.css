@@ -655,7 +655,7 @@ table.data-table tr:last-child td {
 /* ---------- S-Shaped Curriculum Roadmap ---------- */
 .s-roadmap {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   position: relative;
 }

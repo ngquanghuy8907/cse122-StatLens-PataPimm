@@ -459,7 +459,7 @@
         });
       }
 
-      /* ---------- 2. CURRICULUM (8 CHAPTERS + PDF.JS + ACTIVE TIMER + 2/3 RULE) ---------- */
+      /* ---------- 2. CURRICULUM (6 CHAPTERS + PDF.JS + ACTIVE TIMER + 2/3 RULE) ---------- */
       async function renderPdfPage(chapterId, pageNum) {
         const canvas = document.getElementById('pdf-canvas');
         const infoEl = document.getElementById('pdf-page-info');
@@ -547,7 +547,7 @@
         const requiredEx = Math.min(ch.exercises.length, Math.max(2, Math.ceil((ch.exercises.length * 2) / 3)));
         const correctExCount = (cp.completedExercises || []).length;
 
-        const orderedForS = [chapters[0], chapters[1], chapters[2], chapters[3], chapters[7], chapters[6], chapters[5], chapters[4]].filter(Boolean);
+        const orderedForS = [chapters[0], chapters[1], chapters[2], chapters[5], chapters[4], chapters[3]].filter(Boolean);
         const roadmapHtml = orderedForS.map((item) => {
           const isCompleted = p.completedChapters.includes(item.id);
           const isUnlocked = item.id <= p.unlockedChapter;
@@ -573,7 +573,7 @@
           <div class="card mb-4">
             <div class="flex justify-between items-center wrap gap-2 mb-3">
               <div>
-                <h2 class="card-title">Lộ trình 8 chương hình chữ S</h2>
+                <h2 class="card-title">Lộ trình 6 chương hình chữ S</h2>
                 <p class="card-subtitle">Hoàn thành tối thiểu 2/3 câu bài tập cuối chương để mở khóa chương tiếp theo (hiện mở đến Chương ${p.unlockedChapter}).</p>
               </div>
               <div class="flex items-center gap-2 wrap">
@@ -858,7 +858,7 @@
           formula: { label: 'Giải thích công thức', q: 'Khi nào dùng Z và khi nào dùng Student t?', a: 'Gợi ý: Hãy kiểm tra xem đề bài có cho biết độ lệch chuẩn tổng thể σ hay không và cỡ mẫu n ≥ 30 hay n < 30. Nếu chưa biết σ và n < 30, bạn nên chọn phân phối nào?' },
           exercise: { label: 'Hướng dẫn bài tập', q: 'Hướng dẫn tính Z-score cho tuổi thọ bóng đèn μ=800, σ=40 tại x=834', a: 'Gợi ý từng bước: (1) Xác định μ = 800, σ = 40. (2) Áp dụng Z = (X - μ) / σ = (834 - 800) / 40.' },
           mistake: { label: 'Phân tích lỗi sai', q: 'Tại sao em hay tính sai phương sai mẫu?', a: 'Lỗi phổ biến nhất là chia cho n thay vì (n - 1). Chia cho (n - 1) giúp s² là ước lượng không chệch của phương sai tổng thể σ².' },
-          revision: { label: 'Tạo câu hỏi ôn tập', q: 'Cho em 1 câu hỏi ôn tập Chương 8 Hồi quy tuyến tính', a: 'Câu hỏi ôn tập: Trong hồi quy tuyến tính đơn ŷ = a + bx, bậc tự do của phân phối Student t khi kiểm định hệ số góc β là bao nhiêu (n - 1 hay n - 2)?' }
+          revision: { label: 'Tạo câu hỏi ôn tập', q: 'Cho em 1 câu hỏi ôn tập Chương 5 Phân tích phương sai (ANOVA)', a: 'Câu hỏi ôn tập: Trong ANOVA một yếu tố với k = 4 nhóm và N = 24 quan sát, bậc tự do của MSB và MSW lần lượt là bao nhiêu?' }
         };
 
         document.getElementById('tab-aitutor').innerHTML = `
